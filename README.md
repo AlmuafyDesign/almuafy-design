@@ -6,7 +6,7 @@ An expandable Bangla and English design portfolio and browser tools platform. Fi
 
 - Responsive public page with the supplied Almuafy logo, banner, and portrait, plus light/dark mode.
 - Bangla and English public interface and tool labels.
-- Bornomala Regular/Bold through the Bangla Web Fonts hosted stylesheet, and Inter through Google Fonts. The Bornomala files were not present in the project assets, so the project links to the font provider rather than publishing copies of the font files.
+- Bornomala and Inter load from the supplied local TTF files in assets/fonts, avoiding external font CDN requests.
 - Twelve working browser tools for text, image, and color tasks. Image processing runs in the browser.
 - Firebase admin email/password sign-in with the manually approved Firestore admin allowlist.
 - Bilingual notices: create, list, publish/draft, and delete.
@@ -42,3 +42,4 @@ The Firebase Authentication user must be listed in Firestore `admins` with a doc
 ## Source
 
 Repository: `https://github.com/AlmuafyDesign/almuafy-design`
+
