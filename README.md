@@ -17,7 +17,7 @@ Portfolio images must currently be supplied as an HTTPS image URL. The Spark pro
 
 ## Not finished yet
 
-This is still an early platform release, not the complete project brief. The admin manages notices, portfolio items, and Firestore-backed website settings. User profiles, memberships/payments, resources, testimonials, and the replacement tools catalog remain to be built. There are no fake portfolio samples or fake analytics.
+This is still an early platform release, not the complete project brief. The admin manages notices, portfolio items, and Firestore-backed website settings for branding, public colors, content visibility, contact details, and the public footer. User profiles, memberships/payments, resources, testimonials, and the replacement tools catalog remain to be built. There are no fake portfolio samples or fake analytics.
 
 ## Hosting
 

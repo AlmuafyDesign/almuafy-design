@@ -27,7 +27,7 @@ service cloud.firestore {
         'siteNameBn', 'siteNameEn', 'descriptionBn', 'descriptionEn', 'contactUrl',
         'primaryColor', 'accentColor', 'showPortfolio', 'showTools', 'showAbout',
         'showContact', 'showNotices', 'maintenanceMode', 'maintenanceMessageBn',
-        'maintenanceMessageEn', 'defaultLanguage', 'defaultTheme', 'updatedAt'
+        'maintenanceMessageEn', 'defaultLanguage', 'defaultTheme', 'footerTextBn', 'footerTextEn', 'footerContactLabelBn', 'footerContactLabelEn', 'footerContactUrl', 'footerLocationBn', 'footerLocationEn', 'footerRightsBn', 'footerRightsEn', 'updatedAt'
       ])
       && data.siteNameBn is string && data.siteNameBn.size() <= 80
       && data.siteNameEn is string && data.siteNameEn.size() <= 80
@@ -43,6 +43,15 @@ service cloud.firestore {
       && data.maintenanceMessageEn is string && data.maintenanceMessageEn.size() <= 180
       && data.defaultLanguage in ['bn', 'en']
       && data.defaultTheme in ['light', 'dark']
+      && data.footerTextBn is string && data.footerTextBn.size() <= 240
+      && data.footerTextEn is string && data.footerTextEn.size() <= 240
+      && data.footerContactLabelBn is string && data.footerContactLabelBn.size() <= 80
+      && data.footerContactLabelEn is string && data.footerContactLabelEn.size() <= 80
+      && data.footerContactUrl is string && data.footerContactUrl.size() <= 2000 && data.footerContactUrl.matches('^https://.*$')
+      && data.footerLocationBn is string && data.footerLocationBn.size() <= 80
+      && data.footerLocationEn is string && data.footerLocationEn.size() <= 80
+      && data.footerRightsBn is string && data.footerRightsBn.size() <= 80
+      && data.footerRightsEn is string && data.footerRightsEn.size() <= 80
       && data.updatedAt is timestamp;
     }
     match /admins/{uid} {
