@@ -26,3 +26,8 @@
 .tools-coming-soon{display:flex;align-items:center;gap:16px;max-width:680px;min-height:130px;margin:28px auto 0;padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--surface),var(--soft));box-shadow:var(--shadow)}.tools-coming-soon>span{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:15px;background:var(--accent);color:#fff;font-size:23px}.tools-coming-soon strong{display:block;color:var(--ink);font-size:14px}.tools-coming-soon p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
 
 .topbar nav[hidden]{display:none!important}.menu-toggle[hidden]{display:none!important}
+/* Keep the selected link legible when the pointer is over it. */
+.topbar nav.main-nav{overflow:visible}
+.main-nav a{isolation:isolate;z-index:0}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--ink)!important;opacity:1;visibility:visible}
+.main-nav a.active,.main-nav a.active:hover,.main-nav a.active:focus-visible{color:#fff!important;background:var(--accent);opacity:1;visibility:visible;transform:none;z-index:2}
