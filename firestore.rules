@@ -6,12 +6,11 @@ service cloud.firestore {
       return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
     match /admins/{uid} {
-      allow read: if signedIn() && request.auth.uid == uid;
-      allow write: if false; // Manage admin allowlist manually in Firebase Console.
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false; // Manage admin allowlist manually in Firebase Console.
     }
     match /notices/{noticeId} {
-      allow read: if (resource.data.published == true &&
-                      (resource.data.expiresAt == null || resource.data.expiresAt >= request.time.date().toString())) || isAdmin();
+      allow read: if resource.data.published == true || isAdmin();
       allow create, update, delete: if isAdmin();
     }
     match /{document=**} { allow read, write: if false; }

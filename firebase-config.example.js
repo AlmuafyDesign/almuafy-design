@@ -1,5 +1,5 @@
-// Copy to firebase-config.js and replace placeholders with the Web app config
-// from Firebase Console > Project settings > Your apps.
+// Template only. The active public client configuration is in firebase-config.js.
+// Never place service-account keys or other private credentials in client code.
 export const firebaseConfig = {
   apiKey: "YOUR_FIREBASE_WEB_API_KEY",
   authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
