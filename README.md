@@ -8,7 +8,7 @@ An expandable Bangla and English design portfolio and browser tools platform. Fi
 - Bangla and English public interface. The tools section is waiting for the replacement list.
 - Bornomala and Inter load from the supplied local TTF files in assets/fonts, avoiding external font CDN requests.
 - Tool catalog and old processing code removed while awaiting the replacement tools list. The public tools area shows a temporary notice.
-- Firebase admin email/password sign-in with the manually approved Firestore admin allowlist.
+- Firebase admin email/password sign-in restricted to the site owner Gmail and the matching manually approved Firestore admin UID.
 - Bilingual notices: create, list, publish/draft, and delete.
 - Portfolio management: add, edit, publish/draft, feature, and delete portfolio items. Published items appear on the public page and can be filtered by category.
 - Firestore rules deny access by default. Public visitors can read published notices, portfolio items, and the public settings document; only an approved admin can write content and website settings.
@@ -37,7 +37,7 @@ Firebase Hosting's Spark allowance currently includes 10 GB stored content and 3
 
 Serve the project over HTTP (for example, with VS Code Live Server). ES modules and Firebase Authentication do not work reliably from `file://`.
 
-The Firebase Authentication user must be listed in Firestore `admins` with a document ID matching that user's Auth UID. Manage that allowlist directly in Firebase Console; the website cannot grant itself admin access.
+Only the site-owner Gmail configured in both `admin.js` and `firestore.rules` can access the admin workspace. The matching Firebase Authentication UID must also be listed in Firestore `admins`. Manage that UID allowlist directly in Firebase Console; the website cannot grant itself admin access. The password is entered only into Firebase Authentication and is never stored in the code repository.
 
 ## Source
 

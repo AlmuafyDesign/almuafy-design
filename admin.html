@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#073f49"><title>Admin · Almuafy Design</title>
   <link rel="stylesheet" href="fonts.css?v=font-fix-20261209">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="brand.css?v=font-fix-20261209">
-  <link rel="stylesheet" href="workspace.css?v=redesign-1"><link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="workspace.css?v=redesign-2"><link rel="stylesheet" href="admin.css?v=admin-2">
 </head>
 <body class="admin-body">
   <aside class="admin-sidebar">
@@ -19,7 +19,7 @@
     <main class="admin-wrap">
       <section class="admin-intro"><span class="kicker">ADMIN WORKSPACE</span><h1 data-i18n="adminTitle">অ্যাডমিন ড্যাশবোর্ড</h1><p data-i18n="adminSubtitle">আপনার ওয়েবসাইটের কনটেন্ট পরিচালনা করুন।</p></section>
       <section id="setup-notice" class="setup-notice"><b data-i18n="setupTitle">Firebase সংযোগ এখনো প্রস্তুত নয়</b><p data-i18n="setupText">Firebase Authentication এবং Security Rules সেটআপ যাচাই করুন।</p></section>
-      <section id="auth-panel" class="admin-panel" hidden><h2 data-i18n="signIn">অ্যাডমিন লগইন</h2><form id="login-form" class="tool-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button data-i18n="signInButton">লগইন</button><p id="auth-error" class="error-text"></p></form></section>
+      <section id="auth-panel" class="admin-panel auth-panel" hidden><div class="auth-brand-mark">A</div><span class="auth-eyebrow">SECURE ADMIN ACCESS</span><h2 data-i18n="signIn">আপনার অ্যাডমিন অ্যাকাউন্টে প্রবেশ করুন</h2><p class="auth-subtitle">শুধু নির্ধারিত Gmail ঠিকানা ও আপনার Firebase password দিয়ে প্রবেশ করা যাবে।</p><form id="login-form" class="tool-form login-form"><label for="email">আপনার অনুমোদিত Gmail<input id="email" type="email" value="abd2238551@gmail.com" autocomplete="username" readonly required></label><label for="password">Password<input id="password" type="password" autocomplete="current-password" placeholder="আপনার password লিখুন" required></label><button type="submit" data-i18n="signInButton"><span>নিরাপদে লগইন</span><span aria-hidden="true">→</span></button><p class="auth-security-note">🔒 Firebase Authentication দিয়ে সুরক্ষিত</p><p id="auth-error" class="error-text" role="alert" aria-live="polite"></p></form></section>
       <section id="dashboard" hidden>
         <div class="dashboard-welcome"><div><span class="kicker">ASSALAMU ALAIKUM</span><h2>স্বাগতম, আলমুয়াফি</h2><p>আপনার ওয়েবসাইটের কনটেন্ট এখান থেকে পরিচালনা করুন।</p></div><button id="logout" class="button secondary" data-i18n="logout">লগআউট</button></div>
         <div class="dashboard-metrics"><article><span>✉</span><small>মোট নোটিশ</small><b id="notice-count">—</b><i>Firestore থেকে পাওয়া তথ্য</i></article><article><span>▧</span><small>পোর্টফোলিও প্রজেক্ট</small><b id="portfolio-count">—</b><i>Firestore থেকে পাওয়া তথ্য</i></article><article><span>◈</span><small>টুলস তালিকার অবস্থা</small><b>—</b><i>নতুন তালিকার অপেক্ষায়</i></article></div>

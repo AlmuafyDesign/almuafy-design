@@ -3,7 +3,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isAdmin() {
-      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      return signedIn()
+        && request.auth.token.email == 'abd2238551@gmail.com'
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
     function validPortfolioItem(data) {
       return data.keys().hasAll([
@@ -44,7 +46,7 @@ service cloud.firestore {
       && data.updatedAt is timestamp;
     }
     match /admins/{uid} {
-      allow get: if signedIn() && request.auth.uid == uid;
+      allow get: if signedIn() && request.auth.token.email == 'abd2238551@gmail.com' && request.auth.uid == uid;
       allow list, create, update, delete: if false; // Manage admin allowlist manually in Firebase Console.
     }
     match /notices/{noticeId} {
