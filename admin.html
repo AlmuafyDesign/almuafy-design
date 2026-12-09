@@ -1,9 +1,50 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#073f49"><title>Admin · Almuafy Design</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="admin.css"></head>
-<body class="admin-body"><aside class="admin-sidebar"><a class="brand" href="index.html"><img class="brand-logo" src="assets/almuafy-logo.jpg" alt=""><span>ALMUAFY<span class="brand-light"> DESIGN</span></span></a><div class="sidebar-caption">প্রধান মেনু</div><nav class="admin-nav"><a class="active" href="#dashboard">▦ <span>ড্যাশবোর্ড</span></a><a href="#notice-management">♧ <span>নোটিশ পরিচালনা</span></a><a href="index.html">⌂ <span>ওয়েবসাইট দেখুন</span></a></nav><div class="sidebar-spacer"></div><div class="sidebar-status"><b>নিরাপদ ও সুরক্ষিত</b><small>আপনার তথ্য Firebase-এ সুরক্ষিত আছে</small></div><a class="sidebar-logout" href="index.html">↗ <span>সাইটে ফিরে যান</span></a></aside>
-<div class="admin-main"><header class="admin-topbar"><div class="breadcrumb"><a href="index.html">Almuafy Design</a><span>/</span><b>ড্যাশবোর্ড</b></div><div class="admin-top-actions"><span id="connection-status" class="connection-status">Firebase সংযোগ যাচাই হচ্ছে</span><span class="admin-avatar">A</span></div></header>
-<main class="admin-wrap"><section class="admin-intro"><span class="kicker">ADMIN WORKSPACE</span><h1 data-i18n="adminTitle">অ্যাডমিন ড্যাশবোর্ড</h1><p data-i18n="adminSubtitle">আপনার ওয়েবসাইটের প্রকাশিত নোটিশ পরিচালনা করুন।</p></section>
-<section id="setup-notice" class="setup-notice"><b data-i18n="setupTitle">Firebase সংযোগ এখনো প্রস্তুত নয়</b><p data-i18n="setupText">README-এর নির্দেশনা অনুসরণ করে Firebase config তৈরি করুন, Authentication চালু করুন এবং admin UID অনুমোদন করুন।</p></section>
-<section id="auth-panel" class="admin-panel" hidden><h2 data-i18n="signIn">অ্যাডমিন লগইন</h2><form id="login-form" class="tool-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button data-i18n="signInButton">লগইন</button><p id="auth-error" class="error-text"></p></form></section>
-<section id="dashboard" hidden><div class="dashboard-welcome"><div><span class="kicker">ASSALAMU ALAIKUM</span><h2>স্বাগতম, আলমুয়াফি</h2><p>আপনার ওয়েবসাইটের কনটেন্ট এখান থেকে পরিচালনা করুন।</p></div><button id="logout" class="button secondary" data-i18n="logout">লগআউট</button></div><div class="dashboard-metrics"><article><span>✉</span><small>মোট নোটিশ</small><b id="notice-count">—</b><i>Firestore থেকে পাওয়া তথ্য</i></article><article><span>☷</span><small>লাইভ হোস্টিং</small><b>Firebase</b><i>প্রকাশনার লক্ষ্য</i></article><article><span>◉</span><small>চালু ডিজিটাল টুল</small><b>১২</b><i>ব্রাউজারেই কাজ করে</i></article></div><div id="notice-management" class="admin-panel notice-panel"><div class="panel-heading"><h3 data-i18n="addNotice">নতুন নোটিশ</h3><span class="panel-hint">বাংলা ও ইংরেজি</span></div><form id="notice-form" class="tool-form"><div class="form-row"><label data-i18n="banglaText">বাংলা লেখা<input id="notice-bn" maxlength="240" required></label><label data-i18n="englishText">English text<input id="notice-en" maxlength="240" required></label></div><div class="form-row"><label data-i18n="priority">অগ্রাধিকার<select id="notice-priority"><option value="normal">Normal</option><option value="important">Important</option></select></label><label data-i18n="expiry">মেয়াদ শেষ (ঐচ্ছিক)<input id="notice-expiry" type="date"></label></div><label class="check-label"><input id="notice-published" type="checkbox" checked><span data-i18n="published">প্রকাশিত</span></label><button data-i18n="publishNotice">নোটিশ প্রকাশ করুন</button></form></div><div class="list-heading"><h3 data-i18n="noticeHeading">নোটিশ পরিচালনা</h3><span>সর্বশেষ নোটিশ</span></div><div id="notice-list" class="notice-list"></div></section>
-</main></div><div id="toast" role="status" aria-live="polite"></div><script type="module" src="admin.js"></script></body></html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#073f49"><title>Admin · Almuafy Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://banglawebfonts.pages.dev" crossorigin>
+  <link rel="preload" href="https://banglawebfonts.pages.dev/fonts/bornomala/bornomala-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://banglawebfonts.pages.dev/fonts/bornomala/bornomala-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://banglawebfonts.pages.dev/css/bornomala.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/almuafy-logo.jpg" alt=""><span>ALMUAFY<span class="brand-light"> DESIGN</span></span></a>
+    <div class="sidebar-caption">প্রধান মেনু</div>
+    <nav class="admin-nav"><a class="active" href="#dashboard">▦ <span>ড্যাশবোর্ড</span></a><a href="#portfolio-management">▧ <span>পোর্টফোলিও</span></a><a href="#notice-management">♧ <span>নোটিশ পরিচালনা</span></a><a href="index.html">⌂ <span>ওয়েবসাইট দেখুন</span></a></nav>
+    <div class="sidebar-spacer"></div><div class="sidebar-status"><b>নিরাপদ ও সুরক্ষিত</b><small>আপনার তথ্য Firebase-এ সুরক্ষিত আছে</small></div><a class="sidebar-logout" href="index.html">↗ <span>সাইটে ফিরে যান</span></a>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-topbar"><div class="breadcrumb"><a href="index.html">Almuafy Design</a><span>/</span><b>ড্যাশবোর্ড</b></div><div class="admin-top-actions"><span id="connection-status" class="connection-status">Firebase সংযোগ যাচাই হচ্ছে</span><span class="admin-avatar">A</span></div></header>
+    <main class="admin-wrap">
+      <section class="admin-intro"><span class="kicker">ADMIN WORKSPACE</span><h1 data-i18n="adminTitle">অ্যাডমিন ড্যাশবোর্ড</h1><p data-i18n="adminSubtitle">আপনার ওয়েবসাইটের কনটেন্ট পরিচালনা করুন।</p></section>
+      <section id="setup-notice" class="setup-notice"><b data-i18n="setupTitle">Firebase সংযোগ এখনো প্রস্তুত নয়</b><p data-i18n="setupText">Firebase Authentication এবং Security Rules সেটআপ যাচাই করুন।</p></section>
+      <section id="auth-panel" class="admin-panel" hidden><h2 data-i18n="signIn">অ্যাডমিন লগইন</h2><form id="login-form" class="tool-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button data-i18n="signInButton">লগইন</button><p id="auth-error" class="error-text"></p></form></section>
+      <section id="dashboard" hidden>
+        <div class="dashboard-welcome"><div><span class="kicker">ASSALAMU ALAIKUM</span><h2>স্বাগতম, আলমুয়াফি</h2><p>আপনার ওয়েবসাইটের কনটেন্ট এখান থেকে পরিচালনা করুন।</p></div><button id="logout" class="button secondary" data-i18n="logout">লগআউট</button></div>
+        <div class="dashboard-metrics"><article><span>✉</span><small>মোট নোটিশ</small><b id="notice-count">—</b><i>Firestore থেকে পাওয়া তথ্য</i></article><article><span>▧</span><small>পোর্টফোলিও প্রজেক্ট</small><b id="portfolio-count">—</b><i>Firestore থেকে পাওয়া তথ্য</i></article><article><span>◈</span><small>চালু ডিজিটাল টুল</small><b>১২</b><i>ব্রাউজারেই কাজ করে</i></article></div>
+        <section id="portfolio-management" class="admin-panel portfolio-panel"><div class="panel-heading"><div><span class="kicker">DESIGN LIBRARY</span><h3>পোর্টফোলিও পরিচালনা</h3></div><span class="panel-hint">প্রকৃত কাজ যোগ করুন</span></div>
+          <form id="portfolio-form" class="tool-form portfolio-form">
+            <div class="form-row"><label>প্রজেক্টের নাম (বাংলা)<input id="portfolio-title-bn" maxlength="100" required></label><label>Project title (English)<input id="portfolio-title-en" maxlength="100" required></label></div>
+            <div class="form-row"><label>ক্যাটাগরি (বাংলা)<input id="portfolio-category-bn" maxlength="50" required placeholder="লোগো ডিজাইন"></label><label>Category (English)<input id="portfolio-category-en" maxlength="50" required placeholder="Logo Design"></label></div>
+            <label>Preview image HTTPS URL<input id="portfolio-image" type="url" inputmode="url" placeholder="https://example.com/design.jpg" required></label>
+            <p class="form-help">Spark প্ল্যানে Firebase Storage ব্যবহার না করে, আগে থেকে publish করা HTTPS image URL দিন। URL-টি অবশ্যই আপনার ব্যবহার করার অধিকার থাকা ছবির হতে হবে।</p>
+            <div class="form-row"><label>বর্ণনা (বাংলা)<textarea id="portfolio-description-bn" maxlength="1000" rows="3"></textarea></label><label>Description (English)<textarea id="portfolio-description-en" maxlength="1000" rows="3"></textarea></label></div>
+            <div class="portfolio-options"><label class="check-label"><input id="portfolio-featured" type="checkbox"><span>নির্বাচিত কাজ</span></label><label class="check-label"><input id="portfolio-published" type="checkbox"><span>প্রকাশিত</span></label></div>
+            <div class="form-actions"><button id="portfolio-save">প্রজেক্ট সংরক্ষণ করুন</button><button type="button" id="portfolio-cancel" class="button secondary" hidden>সম্পাদনা বাতিল</button></div>
+            <p id="portfolio-message" class="form-help" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <div class="list-heading"><h3>পোর্টফোলিও তালিকা</h3><span>সর্বোচ্চ ১০০টি সাম্প্রতিক প্রজেক্ট</span></div><div id="portfolio-list" class="portfolio-admin-list"></div>
+        <section id="notice-management" class="admin-panel notice-panel"><div class="panel-heading"><h3 data-i18n="addNotice">নতুন নোটিশ</h3><span class="panel-hint">বাংলা ও ইংরেজি</span></div><form id="notice-form" class="tool-form"><div class="form-row"><label data-i18n="banglaText">বাংলা লেখা<input id="notice-bn" maxlength="240" required></label><label data-i18n="englishText">English text<input id="notice-en" maxlength="240" required></label></div><div class="form-row"><label data-i18n="priority">অগ্রাধিকার<select id="notice-priority"><option value="normal">Normal</option><option value="important">Important</option></select></label><label data-i18n="expiry">মেয়াদ শেষ (ঐচ্ছিক)<input id="notice-expiry" type="date"></label></div><label class="check-label"><input id="notice-published" type="checkbox" checked><span data-i18n="published">প্রকাশিত</span></label><button data-i18n="publishNotice">নোটিশ প্রকাশ করুন</button></form></section>
+        <div class="list-heading"><h3 data-i18n="noticeHeading">নোটিশ পরিচালনা</h3><span>সর্বশেষ নোটিশ</span></div><div id="notice-list" class="notice-list"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div><script type="module" src="admin.js"></script>
+</body>
+</html>

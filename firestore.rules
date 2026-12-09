@@ -5,6 +5,21 @@ service cloud.firestore {
     function isAdmin() {
       return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    function validPortfolioItem(data) {
+      return data.keys().hasAll([
+        'titleBn', 'titleEn', 'categoryBn', 'categoryEn', 'imageUrl',
+        'descriptionBn', 'descriptionEn', 'featured', 'published', 'createdAt', 'updatedAt'
+      ])
+      && data.titleBn is string && data.titleBn.size() <= 100
+      && data.titleEn is string && data.titleEn.size() <= 100
+      && data.categoryBn is string && data.categoryBn.size() <= 50
+      && data.categoryEn is string && data.categoryEn.size() <= 50
+      && data.imageUrl is string && data.imageUrl.size() <= 2000 && data.imageUrl.matches('^https://.*$')
+      && data.descriptionBn is string && data.descriptionBn.size() <= 1000
+      && data.descriptionEn is string && data.descriptionEn.size() <= 1000
+      && data.featured is bool && data.published is bool
+      && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
     match /admins/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
       allow list, create, update, delete: if false; // Manage admin allowlist manually in Firebase Console.
@@ -12,6 +27,13 @@ service cloud.firestore {
     match /notices/{noticeId} {
       allow read: if resource.data.published == true || isAdmin();
       allow create, update, delete: if isAdmin();
+    }
+    match /portfolioItems/{itemId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && validPortfolioItem(request.resource.data);
+      allow update: if isAdmin() && validPortfolioItem(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
     }
     match /{document=**} { allow read, write: if false; }
   }
