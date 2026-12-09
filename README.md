@@ -10,6 +10,7 @@ A bilingual, responsive design portfolio and browser tools platform for Almuafy 
 - Image compressor, resizer and Base64 converter. Images are processed in the browser.
 - HEX/RGB conversion, contrast ratio, CSS gradient and box shadow generators.
 - Admin email/password sign-in and bilingual notice create, list and delete workflows.
+- Public notice board reads published bilingual notices from Firestore when a local Firebase config is present.
 - Firestore rules deny access by default and protect admin writes.
 
 The portfolio art in this initial release is illustrative sample artwork. Replace it with supplied, authorized brand assets and real portfolio work before publishing as a finished portfolio. Font files and reference images were not present in the project folder; the first page currently uses Inter and Noto Sans Bengali web fonts.
@@ -36,4 +37,4 @@ After pushing to GitHub, open repository **Settings → Pages**, choose **Deploy
 
 ## Scope and next work
 
-This is a working first release foundation, not the full platform described in the project brief. Membership payments, user profiles, portfolio CMS, the full 50–60 tool library, notices displayed dynamically on the public page, SEO management, testimonials and resource management remain to be implemented. Do not advertise unavailable features as working.
+This is a working first release foundation, not the full platform described in the project brief. Membership payments, user profiles, portfolio CMS, the full 50–60 tool library, SEO management, testimonials and resource management remain to be implemented. Do not advertise unavailable features as working.
