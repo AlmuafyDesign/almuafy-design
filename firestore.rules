@@ -20,6 +20,29 @@ service cloud.firestore {
       && data.featured is bool && data.published is bool
       && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
+    function validPublicSettings(data) {
+      return data.keys().hasAll([
+        'siteNameBn', 'siteNameEn', 'descriptionBn', 'descriptionEn', 'contactUrl',
+        'primaryColor', 'accentColor', 'showPortfolio', 'showTools', 'showAbout',
+        'showContact', 'showNotices', 'maintenanceMode', 'maintenanceMessageBn',
+        'maintenanceMessageEn', 'defaultLanguage', 'defaultTheme', 'updatedAt'
+      ])
+      && data.siteNameBn is string && data.siteNameBn.size() <= 80
+      && data.siteNameEn is string && data.siteNameEn.size() <= 80
+      && data.descriptionBn is string && data.descriptionBn.size() <= 250
+      && data.descriptionEn is string && data.descriptionEn.size() <= 250
+      && data.contactUrl is string && data.contactUrl.matches('^https://.*$')
+      && data.primaryColor is string && data.primaryColor.matches('^#[0-9A-Fa-f]{6}$')
+      && data.accentColor is string && data.accentColor.matches('^#[0-9A-Fa-f]{6}$')
+      && data.showPortfolio is bool && data.showTools is bool
+      && data.showAbout is bool && data.showContact is bool && data.showNotices is bool
+      && data.maintenanceMode is bool
+      && data.maintenanceMessageBn is string && data.maintenanceMessageBn.size() <= 180
+      && data.maintenanceMessageEn is string && data.maintenanceMessageEn.size() <= 180
+      && data.defaultLanguage in ['bn', 'en']
+      && data.defaultTheme in ['light', 'dark']
+      && data.updatedAt is timestamp;
+    }
     match /admins/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
       allow list, create, update, delete: if false; // Manage admin allowlist manually in Firebase Console.
@@ -34,6 +57,12 @@ service cloud.firestore {
       allow update: if isAdmin() && validPortfolioItem(request.resource.data)
         && request.resource.data.createdAt == resource.data.createdAt;
       allow delete: if isAdmin();
+    }
+    match /siteSettings/{settingId} {
+      allow get: if settingId == 'public' || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && settingId == 'public' && validPublicSettings(request.resource.data);
+      allow delete: if false;
     }
     match /{document=**} { allow read, write: if false; }
   }

@@ -5,19 +5,19 @@ An expandable Bangla and English design portfolio and browser tools platform. Fi
 ## Available now
 
 - Responsive public page with the supplied Almuafy logo, banner, and portrait, plus light/dark mode.
-- Bangla and English public interface and tool labels.
+- Bangla and English public interface. The tools section is waiting for the replacement list.
 - Bornomala and Inter load from the supplied local TTF files in assets/fonts, avoiding external font CDN requests.
-- Twelve working browser tools for text, image, and color tasks. Image processing runs in the browser.
+- Tool catalog and old processing code removed while awaiting the replacement tools list. The public tools area shows a temporary notice.
 - Firebase admin email/password sign-in with the manually approved Firestore admin allowlist.
 - Bilingual notices: create, list, publish/draft, and delete.
 - Portfolio management: add, edit, publish/draft, feature, and delete portfolio items. Published items appear on the public page and can be filtered by category.
-- Firestore rules deny access by default. Public visitors can read published notices and portfolio items; only an approved admin can write them.
+- Firestore rules deny access by default. Public visitors can read published notices, portfolio items, and the public settings document; only an approved admin can write content and website settings.
 
 Portfolio images must currently be supplied as an HTTPS image URL. The Spark project does not use Firebase Storage. Do not enter an image link unless you have permission to use that image.
 
 ## Not finished yet
 
-This is still an early platform release, not the complete project brief. The admin currently manages notices and portfolio items. The larger admin modules, user profiles, membership requests/payments, resources, testimonials, settings, and most of the requested 50–60 tools remain to be built. There are no fake portfolio samples or fake analytics.
+This is still an early platform release, not the complete project brief. The admin manages notices, portfolio items, and Firestore-backed website settings. User profiles, memberships/payments, resources, testimonials, and the replacement tools catalog remain to be built. There are no fake portfolio samples or fake analytics.
 
 ## Hosting
 
@@ -42,4 +42,3 @@ The Firebase Authentication user must be listed in Firestore `admins` with a doc
 ## Source
 
 Repository: `https://github.com/AlmuafyDesign/almuafy-design`
-
