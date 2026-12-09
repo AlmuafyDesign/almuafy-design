@@ -1,39 +1,42 @@
 # Almuafy Design
 
-A bilingual, responsive design portfolio and browser tools platform for Almuafy Design. The first release includes a public site, twelve working browser-side tools, and a Firebase backed notice administration module.
+An expandable bilingual design portfolio and digital tools platform. GitHub is used only to store the source code. Firebase Hosting serves the live website, while Firebase Authentication and Cloud Firestore power the admin and published notices.
 
-## Current features
+## Current release
 
-- Bangla and English interface with language preference saved in the browser.
-- Light and dark themes, responsive navigation, portfolio showcase and contact links.
-- Text counter, case converter, whitespace cleaner and text reverser.
-- Image compressor, resizer and Base64 converter. Images are processed in the browser.
-- HEX/RGB conversion, contrast ratio, CSS gradient and box shadow generators.
-- Admin email/password sign-in and bilingual notice create, list and delete workflows.
-- Public notice board reads published bilingual notices from Firestore when a local Firebase config is present.
-- Firestore rules deny access by default and protect admin writes.
+- Responsive Bangla and English public page with light and dark themes.
+- Twelve browser-side text, image and color tools.
+- Firebase admin sign-in and bilingual notice publishing.
+- Firestore rules deny access by default and limit admin operations to the manually approved admin list.
 
-The portfolio art in this initial release is illustrative sample artwork. Replace it with supplied, authorized brand assets and real portfolio work before publishing as a finished portfolio. Font files and reference images were not present in the project folder; the first page currently uses Inter and Noto Sans Bengali web fonts.
+This is an early foundation, not the complete platform in the project brief. Membership and payment management, the larger tool library, full portfolio management, resources, testimonials, and the full reference-matched admin experience are still pending. No sample portfolio projects should be presented as real client work.
 
-## Firebase setup (Spark plan)
+## Hosting and Firebase
 
-1. In Firebase Console, open the existing **Almuafy-Design** project. Keep it on the Spark plan; do not enable billing.
-2. Register a Web app in Project settings if one is not already registered.
-3. `firebase-config.js` contains the Firebase Web SDK public client config for this project. It is expected to be visible to website visitors; never put a service-account key or other private credential in frontend code.
-4. **Authentication → Sign-in method → Email/Password** is enabled. Create the administrator user in Authentication, then create an `admins` document whose document ID exactly matches that user's Authentication UID. Do this manually in the Firebase Console. The app deliberately cannot grant itself admin access.
-5. `firestore.rules` has been published in Firestore Rules. It uses an admin document allowlist, permits public reads of published notices, and denies all other collection access.
-6. Serve the project from a local web server or GitHub Pages. ES modules and Firebase Auth do not work reliably from `file://`.
+The live site is deployed to Firebase Hosting. The GitHub repository stores source code only; do not enable GitHub Pages or GitHub Actions deployment.
 
-No Firebase Storage is used. Public content images in a future release should use optimized assets committed to the repository unless a free storage option is separately confirmed.
+The project is linked to the existing Firebase project `almuafy-design` using `.firebaserc` and `firebase.json`. Hosting is configured to publish the project root. Use Firebase CLI after signing in with the authorized Firebase account:
 
-## Run locally
+```powershell
+firebase deploy --only hosting
+```
 
-Use any static HTTP server, for example VS Code Live Server. The Firebase Web SDK config is public client configuration in `firebase-config.js`; the public tools run in the browser and the notice board/admin use Firebase Authentication and Firestore.
+Firebase Hosting is available on Spark within its free quotas: 10 GB stored content and 360 MB/day data transfer. Reaching Spark limits can stop new deployments or temporarily disable delivery until the quota resets. Do not upgrade to Blaze or enable billing.
 
-## Deploy with GitHub Pages
+The Firebase Web SDK config in `firebase-config.js` is public client configuration. It is not a service-account key. Firestore Security Rules protect database access; never add a service-account key or private credential to this repository.
 
-After pushing to GitHub, open repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. Wait for the Pages deployment to complete and open the published URL. This is static hosting; the Firebase web config is needed for admin sign-in and Firestore.
+## Firebase setup
 
-## Scope and next work
+1. Keep the existing project on the Spark plan.
+2. Enable Email/Password under Authentication sign-in providers.
+3. Create the admin user in Firebase Authentication and add its UID as an `admins` document in Firestore. Admin access is not self-granted from the website.
+4. `firestore.rules` and `firestore.indexes.json` are the source-controlled Firestore configuration. Publish rule or index changes to the same Firebase project when those files change.
+5. Serve locally over HTTP (for example, with VS Code Live Server); ES modules and Firebase Auth do not work reliably from `file://`.
 
-This is a working first release foundation, not the full platform described in the project brief. Membership payments, user profiles, portfolio CMS, the full 50–60 tool library, SEO management, testimonials and resource management remain to be implemented. Do not advertise unavailable features as working.
+## Source repository
+
+The GitHub repository is `AlmuafyDesign/almuafy-design`. Commit source changes there, but keep live deployment on Firebase Hosting.
+
+## Next development work
+
+Follow the supplied visual references, including the dark teal sidebar, pale green page background, white rounded content panels, Bangla typography, and compact dashboard tables. The reference assets and locally supplied Bornomala font files should be added before claiming a finished visual match. Continue the platform in phases: reference-matched layout, portfolio management, remaining tools, resources, and memberships. Never advertise unfinished functions as available.
