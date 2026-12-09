@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Almuafy Inter";
+  src: url("./assets/fonts/Inter.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Almuafy Bornomala";
+  src: url("./assets/fonts/Bornomala.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root { --font: "Almuafy Inter", "Almuafy Bornomala", sans-serif; }
