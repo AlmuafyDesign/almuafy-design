@@ -1,5 +1,7 @@
 const MAX_SIDE = 4096;
 const MAX_FILES = 20;
+const NID_WIDTH = 1800;
+const NID_HEIGHT = 620;
 
 function dimension(value, fallback, name) {
   const n = Math.round(Number(value) || fallback);
@@ -9,64 +11,11 @@ function dimension(value, fallback, name) {
 
 function loadImage(file) {
   return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const image = new Image();
+    const url = URL.createObjectURL(file), image = new Image();
     image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
     image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('ছবিটি খোলা যায়নি। JPG, PNG বা WebP বেছে নিন।')); };
     image.src = url;
   });
-}
-
-function cropRect(image, x, y, width, height, focusX = 50, focusY = 50) {
-  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-  const sw = width / scale, sh = height / scale;
-  const fx = Math.max(0, Math.min(100, Number(focusX))) / 100;
-  const fy = Math.max(0, Math.min(100, Number(focusY))) / 100;
-  const sx = (image.naturalWidth - sw) * fx, sy = (image.naturalHeight - sh) * fy;
-  return [sx, sy, sw, sh];
-}
-
-function drawCover(ctx, image, x, y, width, height, fx = 50, fy = 50) {
-  const [sx, sy, sw, sh] = cropRect(image, x, y, width, height, fx, fy);
-  ctx.drawImage(image, sx, sy, sw, sh, x, y, width, height);
-}
-
-function roundedTile(ctx, image, x, y, width, height, radius, fx = 50, fy = 50) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(x, y, width, height, radius);
-  ctx.clip();
-  drawCover(ctx, image, x, y, width, height, fx, fy);
-  ctx.restore();
-}
-
-function gridLayout(count, width, height) {
-  const columns = Math.ceil(Math.sqrt(count * width / height));
-  const rows = Math.ceil(count / columns);
-  const cellW = width / columns, cellH = height / rows;
-  return Array.from({ length: count }, (_, i) => ({
-    x: (i % columns) * cellW,
-    y: Math.floor(i / columns) * cellH,
-    width: cellW,
-    height: cellH,
-  }));
-}
-
-function collageLayout(count, width, height) {
-  if (count === 2) return [
-    { x: 0, y: 0, width: width * 0.6, height },
-    { x: width * 0.6, y: 0, width: width * 0.4, height },
-  ];
-  if (count === 3) return [
-    { x: 0, y: 0, width: width * 0.58, height },
-    { x: width * 0.58, y: 0, width: width * 0.42, height: height * 0.5 },
-    { x: width * 0.58, y: height * 0.5, width: width * 0.42, height: height * 0.5 },
-  ];
-  const rest = gridLayout(count - 1, width * 0.42, height);
-  return [
-    { x: 0, y: 0, width: width * 0.58, height },
-    ...rest.map(rect => ({ ...rect, x: rect.x + width * 0.58 })),
-  ];
 }
 
 function hexRgb(value) {
@@ -75,89 +24,157 @@ function hexRgb(value) {
   return [0, 2, 4].map(i => parseInt(s.slice(i, i + 2), 16));
 }
 
-function outputFormat(id, sourceType) {
+function filter(values) {
+  const brightness = Math.max(50, Math.min(150, Number(values.brightness ?? 100)));
+  const enhancement = Math.max(0, Math.min(100, Number(values.enhance ?? 0)));
+  return `brightness(${brightness}%) contrast(${100 + enhancement}%)`;
+}
+
+function sourceFiles(id, values) {
+  if (id === 'nid-photo-maker') return [values.front, values.back].filter(file => file instanceof File && file.size);
+  return values.files?.length ? values.files : [values.file].filter(Boolean);
+}
+
+function crop(ctx, image, x, y, width, height, fx = 50, fy = 50) {
+  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+  const sw = width / scale, sh = height / scale;
+  const sx = (image.naturalWidth - sw) * Math.max(0, Math.min(100, Number(fx))) / 100;
+  const sy = (image.naturalHeight - sh) * Math.max(0, Math.min(100, Number(fy))) / 100;
+  ctx.drawImage(image, sx, sy, sw, sh, x, y, width, height);
+}
+
+function layout(count, width, height, collage) {
+  if (collage && count === 2) return [
+    { x: 0, y: 0, width: width * .6, height },
+    { x: width * .6, y: 0, width: width * .4, height },
+  ];
+  if (collage && count === 3) return [
+    { x: 0, y: 0, width: width * .58, height },
+    { x: width * .58, y: 0, width: width * .42, height: height * .5 },
+    { x: width * .58, y: height * .5, width: width * .42, height: height * .5 },
+  ];
+  const columns = Math.ceil(Math.sqrt(count * width / height)), rows = Math.ceil(count / columns);
+  return Array.from({ length: count }, (_, i) => ({ x: i % columns * width / columns, y: Math.floor(i / columns) * height / rows, width: width / columns, height: height / rows }));
+}
+
+function removeShadows(ctx, width, height, amount) {
+  const strength = Math.max(0, Math.min(100, Number(amount ?? 0))) / 100;
+  if (!strength) return;
+  const frame = ctx.getImageData(0, 0, width, height);
+  for (let i = 0; i < frame.data.length; i += 4) {
+    const luminance = (frame.data[i] * .2126 + frame.data[i + 1] * .7152 + frame.data[i + 2] * .0722) / 255;
+    const lift = strength * Math.max(0, 1 - luminance * 1.65) * 58;
+    frame.data[i] = Math.min(255, frame.data[i] + lift);
+    frame.data[i + 1] = Math.min(255, frame.data[i + 1] + lift);
+    frame.data[i + 2] = Math.min(255, frame.data[i + 2] + lift);
+  }
+  ctx.putImageData(frame, 0, 0);
+}
+
+function dataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('ছবির প্রিন্ট কপি তৈরি করা যায়নি।'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function nidPrintBlob(file, image, values) {
+  const canvas = document.createElement('canvas'); canvas.width = 856; canvas.height = 540;
+  const ctx = canvas.getContext('2d', { willReadFrequently: Number(values.shadowRemove) > 0 });
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save(); ctx.filter = filter(values); crop(ctx, image, 0, 0, canvas.width, canvas.height, values.cropX ?? 50, values.cropY ?? 50); ctx.restore();
+  removeShadows(ctx, canvas.width, canvas.height, values.shadowRemove);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('NID প্রিন্টের ছবি তৈরি করা যায়নি।');
+  return blob;
+}
+
+function mimeFor(id, sourceType) {
   if (id === 'jpg-to-png' || ['passport-photo-maker', 'nid-photo-maker', 'photo-collage-maker', 'photo-grid-maker'].includes(id)) return ['image/png', 'png'];
   if (id === 'image-compressor' || id === 'png-to-jpg' || id === 'background-changer') return ['image/jpeg', 'jpg'];
-  if (id === 'image-resizer' || id === 'image-cropper' || id === 'image-blur') {
-    const type = sourceType === 'image/webp' ? 'image/webp' : sourceType === 'image/png' ? 'image/png' : 'image/jpeg';
-    return [type, type.slice(6) === 'jpeg' ? 'jpg' : type.slice(6)];
+  if (['image-resizer', 'image-cropper', 'image-blur'].includes(id)) {
+    const mime = sourceType === 'image/webp' ? 'image/webp' : sourceType === 'image/png' ? 'image/png' : 'image/jpeg';
+    return [mime, mime === 'image/jpeg' ? 'jpg' : mime.slice(6)];
   }
   return ['image/png', 'png'];
 }
 
 export async function processImage(id, values) {
-  const files = values.files?.length ? values.files : [values.file].filter(Boolean);
+  const files = sourceFiles(id, values);
   if (!files.length) throw new Error('আগে একটি ছবি বাছুন।');
   if (files.length > MAX_FILES) throw new Error(`একসাথে সর্বোচ্চ ${MAX_FILES}টি ছবি দিন।`);
   if (files.some(file => !file.type.startsWith('image/'))) throw new Error('শুধু ছবির ফাইল দিন।');
   if (files.some(file => file.size > 25 * 1024 * 1024)) throw new Error('প্রতি ছবি সর্বোচ্চ ২৫ MB হতে পারবে।');
 
   const images = await Promise.all(files.map(loadImage));
-  let width = dimension(values.width, id === 'passport-photo-maker' ? 413 : 600, 'প্রস্থ');
-  let height = dimension(values.height, id === 'passport-photo-maker' ? 531 : 600, 'উচ্চতা');
-  if (id === 'image-compressor' || id === 'jpg-to-png' || id === 'png-to-jpg' || id === 'image-blur' || id === 'background-changer') {
-    width = images[0].naturalWidth;
-    height = images[0].naturalHeight;
+  let width = dimension(values.width, id === 'passport-photo-maker' ? 413 : id === 'nid-photo-maker' ? NID_WIDTH : 600, 'প্রস্থ');
+  let height = dimension(values.height, id === 'passport-photo-maker' ? 531 : id === 'nid-photo-maker' ? NID_HEIGHT : 600, 'উচ্চতা');
+  if (id === 'nid-photo-maker') { width = NID_WIDTH; height = NID_HEIGHT; }
+  if (['image-compressor', 'jpg-to-png', 'png-to-jpg', 'image-blur', 'background-changer'].includes(id)) {
+    width = images[0].naturalWidth; height = images[0].naturalHeight;
   }
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d', { willReadFrequently: id === 'background-changer' });
+  const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext('2d', { willReadFrequently: id === 'background-changer' || Number(values.shadowRemove) > 0 });
   if (!ctx) throw new Error('এই browser-এ ছবির canvas চালু করা যায়নি।');
 
-  if (['photo-collage-maker', 'photo-grid-maker'].includes(id)) {
-    if (images.length < 2) throw new Error('কোলাজ/গ্রিড বানাতে অন্তত ২টি ছবি বাছুন।');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, width, height);
-    const gap = Math.max(6, Math.round(Math.min(width, height) * (id === 'photo-grid-maker' ? 0.018 : 0.012)));
-    const layout = id === 'photo-collage-maker' ? collageLayout(images.length, width, height) : gridLayout(images.length, width, height);
-    layout.forEach((rect, index) => {
-      const x = Math.round(rect.x + gap / 2), y = Math.round(rect.y + gap / 2);
-      const w = Math.max(1, Math.round(rect.width - gap)), h = Math.max(1, Math.round(rect.height - gap));
-      roundedTile(ctx, images[index], x, y, w, h, Math.min(gap, 18));
+  if (id === 'nid-photo-maker') {
+    ctx.fillStyle = '#f2f5f6'; ctx.fillRect(0, 0, width, height);
+    const cardW = (width - 48) / 2, cardH = cardW * 54 / 85.6;
+    const front = values.front?.size ? images[0] : null;
+    const back = values.back?.size ? images[values.front?.size ? 1 : 0] : null;
+    [front, back].forEach((image, index) => {
+      const x = 12 + index * (cardW + 24), y = (height - cardH) / 2;
+      ctx.fillStyle = '#fff'; ctx.fillRect(x, y, cardW, cardH);
+      if (image) { ctx.save(); ctx.filter = filter(values); crop(ctx, image, x + 7, y + 7, cardW - 14, cardH - 14); ctx.restore(); }
+      else { ctx.fillStyle = '#dce5e8'; ctx.fillRect(x + 7, y + 7, cardW - 14, cardH - 14); }
+      ctx.strokeStyle = '#aab9bf'; ctx.lineWidth = 2; ctx.strokeRect(x, y, cardW, cardH);
+    });
+  } else if (['photo-collage-maker', 'photo-grid-maker'].includes(id)) {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height);
+    const gap = Math.max(6, Math.round(Math.min(width, height) * (id === 'photo-grid-maker' ? .018 : .012)));
+    layout(images.length, width, height, id === 'photo-collage-maker').forEach((rect, index) => {
+      const x = Math.round(rect.x + gap / 2), y = Math.round(rect.y + gap / 2), w = Math.max(1, Math.round(rect.width - gap)), h = Math.max(1, Math.round(rect.height - gap));
+      ctx.save(); ctx.filter = filter(values); ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.min(gap, 18)); ctx.clip(); crop(ctx, images[index], x, y, w, h); ctx.restore();
     });
   } else if (id === 'background-changer') {
-    ctx.drawImage(images[0], 0, 0, width, height);
-    const imageData = ctx.getImageData(0, 0, width, height), [r, g, b] = hexRgb(values.color);
+    ctx.save(); ctx.filter = filter(values); ctx.drawImage(images[0], 0, 0, width, height); ctx.restore();
+    const frame = ctx.getImageData(0, 0, width, height), [r, g, b] = hexRgb(values.color);
     const tolerance = Math.max(0, Math.min(120, Number(values.threshold ?? 28)));
-    for (let i = 0; i < imageData.data.length; i += 4) {
-      const d = 255 - Math.min(imageData.data[i], imageData.data[i + 1], imageData.data[i + 2]);
-      if (d <= tolerance) { imageData.data[i] = r; imageData.data[i + 1] = g; imageData.data[i + 2] = b; }
+    for (let i = 0; i < frame.data.length; i += 4) {
+      const distance = 255 - Math.min(frame.data[i], frame.data[i + 1], frame.data[i + 2]);
+      if (distance <= tolerance) { frame.data[i] = r; frame.data[i + 1] = g; frame.data[i + 2] = b; }
     }
-    ctx.putImageData(imageData, 0, 0);
+    ctx.putImageData(frame, 0, 0);
   } else if (id === 'image-blur') {
     const radius = Math.max(0, Math.min(40, Number(values.value ?? 8)));
-    ctx.filter = `blur(${radius}px)`;
-    ctx.drawImage(images[0], 0, 0, width, height);
-    ctx.filter = 'none';
-  } else if (id === 'image-cropper' || id === 'passport-photo-maker' || id === 'nid-photo-maker') {
-    ctx.fillStyle = values.color || '#ffffff';
-    ctx.fillRect(0, 0, width, height);
-    drawCover(ctx, images[0], 0, 0, width, height, values.cropX ?? 50, values.cropY ?? 50);
+    ctx.filter = `${filter(values)} blur(${radius}px)`; ctx.drawImage(images[0], 0, 0, width, height); ctx.filter = 'none';
+  } else if (['image-cropper', 'passport-photo-maker'].includes(id)) {
+    ctx.fillStyle = values.color || '#ffffff'; ctx.fillRect(0, 0, width, height);
+    ctx.save(); ctx.filter = filter(values); crop(ctx, images[0], 0, 0, width, height, values.cropX ?? 50, values.cropY ?? 50); ctx.restore();
   } else if (id === 'image-resizer') {
-    const fit = values.fit || 'contain';
-    if (fit === 'cover') drawCover(ctx, images[0], 0, 0, width, height);
+    const fit = values.fit || 'contain'; ctx.save(); ctx.filter = filter(values);
+    if (fit === 'cover') crop(ctx, images[0], 0, 0, width, height);
     else if (fit === 'stretch') ctx.drawImage(images[0], 0, 0, width, height);
-    else {
-      const scale = Math.min(width / images[0].naturalWidth, height / images[0].naturalHeight);
-      const w = images[0].naturalWidth * scale, h = images[0].naturalHeight * scale;
-      ctx.drawImage(images[0], (width - w) / 2, (height - h) / 2, w, h);
-    }
+    else { const scale = Math.min(width / images[0].naturalWidth, height / images[0].naturalHeight), w = images[0].naturalWidth * scale, h = images[0].naturalHeight * scale; ctx.drawImage(images[0], (width - w) / 2, (height - h) / 2, w, h); }
+    ctx.restore();
   } else {
-    ctx.fillStyle = id === 'png-to-jpg' || id === 'image-compressor' ? '#ffffff' : 'transparent';
-    if (ctx.fillStyle !== 'transparent') ctx.fillRect(0, 0, width, height);
-    ctx.drawImage(images[0], 0, 0, width, height);
+    if (id === 'png-to-jpg' || id === 'image-compressor') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height); }
+    ctx.save(); ctx.filter = filter(values); ctx.drawImage(images[0], 0, 0, width, height); ctx.restore();
   }
+  if (id !== 'background-changer') removeShadows(ctx, width, height, values.shadowRemove);
 
-  const [mime, extension] = outputFormat(id, files[0].type);
-  const quality = Math.max(0.1, Math.min(1, Number(values.quality ?? 82) / 100));
+  const [mime, extension] = mimeFor(id, files[0].type), quality = Math.max(.1, Math.min(1, Number(values.quality ?? 82) / 100));
   const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, quality));
   if (!blob) throw new Error('প্রসেস করা ছবিটি তৈরি করা যায়নি।');
-  const reduction = files.length === 1 && files[0].size ? Math.round((1 - blob.size / files[0].size) * 100) : null;
+  const reduction = files.length === 1 ? Math.round((1 - blob.size / files[0].size) * 100) : null;
   const note = id === 'image-compressor' && reduction !== null ? ` · ${reduction >= 0 ? reduction + '% ছোট' : Math.abs(reduction) + '% বড়'}` : '';
-  return {
-    message: `${width} × ${height} px · ${(blob.size / 1024).toFixed(1)} KB${note}`,
-    blob,
-    fileName: `${id}.${extension}`,
-  };
+  const result = { message: `${width} × ${height} px · ${(blob.size / 1024).toFixed(1)} KB${note}`, blob, fileName: `${id}.${extension}` };
+  if (id === 'nid-photo-maker' && values.front?.size && values.back?.size) {
+    const cards = await Promise.all([nidPrintBlob(values.front, images[0], values), nidPrintBlob(values.back, images[1], values)]);
+    result.printImages = await Promise.all(cards.map(dataUrl));
+  }
+  if (id === 'nid-photo-maker' && !(values.front?.size && values.back?.size)) result.message += ' · NID-এর দুই পাশের ছবি দিন';
+  return result;
 }
