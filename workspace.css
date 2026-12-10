@@ -41,3 +41,5 @@
 
 /* Larger, vivid tool marks: icon-only refinement based on the supplied reference. */
 .tools-card-icon{width:clamp(70px,6.8vw,88px);height:clamp(70px,6.8vw,88px);border-radius:23px;background:linear-gradient(145deg,#fff,var(--cat-soft));border-color:color-mix(in srgb,var(--cat-color),transparent 72%);box-shadow:0 9px 20px color-mix(in srgb,var(--cat-color),transparent 82%),inset 0 1px 0 #fff;font-size:clamp(42px,4.3vw,56px)}
+
+.engine-field select{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
