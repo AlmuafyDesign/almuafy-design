@@ -50,3 +50,4 @@
 @media(max-width:640px){.engine-pdf-source-preview{padding:8px}.engine-pdf-source-frame,.engine-pdf-output-preview{height:55vh;min-height:280px}.engine-pdf-image-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.engine-pdf-image-grid img{height:140px}.engine-text-output-preview{max-height:42vh}}
 
 .engine-live-badge{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 8px;border:1px solid #82d6b4;border-radius:999px;background:#e9fbf2;color:#08784f;font:700 10px/1.2 'Almuafy Inter',sans-serif;letter-spacing:.08em;vertical-align:middle}.engine-live-badge:before{content:'';width:6px;height:6px;border-radius:50%;background:#10a76b;box-shadow:0 0 0 3px #10a76b20}.engine-result[aria-busy=true]{min-height:110px}
+.engine-pdf-progress{display:block;width:100%;height:10px;margin:12px 0 4px;accent-color:#0d8b69}.engine-result>.engine-preview-hint+small{display:block;color:var(--muted);font-size:12px}
