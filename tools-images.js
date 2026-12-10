@@ -80,11 +80,24 @@ function dataUrl(blob) {
   });
 }
 
-async function nidPrintBlob(file, image, values) {
+function selectedNidRect(image, values, side) {
+  const number = (key, fallback) => Math.max(0, Math.min(1000, Number(values[side + key] ?? fallback))) / 1000;
+  const x = number('CropX', 250), y = number('CropY', 250);
+  const width = number('CropW', 500), height = number('CropH', 500);
+  const sx = Math.round(x * image.naturalWidth), sy = Math.round(y * image.naturalHeight);
+  return { sx, sy, sw: Math.max(1, Math.min(image.naturalWidth - sx, Math.round(width * image.naturalWidth))), sh: Math.max(1, Math.min(image.naturalHeight - sy, Math.round(height * image.naturalHeight))) };
+}
+
+function drawSelectedNid(ctx, image, x, y, width, height, values, side) {
+  const rect = selectedNidRect(image, values, side);
+  ctx.drawImage(image, rect.sx, rect.sy, rect.sw, rect.sh, x, y, width, height);
+}
+
+async function nidPrintBlob(file, image, values, side) {
   const canvas = document.createElement('canvas'); canvas.width = 856; canvas.height = 540;
   const ctx = canvas.getContext('2d', { willReadFrequently: Number(values.shadowRemove) > 0 });
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.save(); ctx.filter = filter(values); crop(ctx, image, 0, 0, canvas.width, canvas.height, values.cropX ?? 50, values.cropY ?? 50); ctx.restore();
+  ctx.save(); ctx.filter = filter(values); drawSelectedNid(ctx, image, 0, 0, canvas.width, canvas.height, values, side); ctx.restore();
   removeShadows(ctx, canvas.width, canvas.height, values.shadowRemove);
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('NID প্রিন্টের ছবি তৈরি করা যায়নি।');
@@ -127,7 +140,8 @@ export async function processImage(id, values) {
     [front, back].forEach((image, index) => {
       const x = 12 + index * (cardW + 24), y = (height - cardH) / 2;
       ctx.fillStyle = '#fff'; ctx.fillRect(x, y, cardW, cardH);
-      if (image) { ctx.save(); ctx.filter = filter(values); crop(ctx, image, x + 7, y + 7, cardW - 14, cardH - 14); ctx.restore(); }
+      const side = index === 0 ? 'front' : 'back';
+      if (image) { ctx.save(); ctx.filter = filter(values); drawSelectedNid(ctx, image, x + 7, y + 7, cardW - 14, cardH - 14, values, side); ctx.restore(); }
       else { ctx.fillStyle = '#dce5e8'; ctx.fillRect(x + 7, y + 7, cardW - 14, cardH - 14); }
       ctx.strokeStyle = '#aab9bf'; ctx.lineWidth = 2; ctx.strokeRect(x, y, cardW, cardH);
     });
@@ -172,7 +186,7 @@ export async function processImage(id, values) {
   const note = id === 'image-compressor' && reduction !== null ? ` · ${reduction >= 0 ? reduction + '% ছোট' : Math.abs(reduction) + '% বড়'}` : '';
   const result = { message: `${width} × ${height} px · ${(blob.size / 1024).toFixed(1)} KB${note}`, blob, fileName: `${id}.${extension}` };
   if (id === 'nid-photo-maker' && values.front?.size && values.back?.size) {
-    const cards = await Promise.all([nidPrintBlob(values.front, images[0], values), nidPrintBlob(values.back, images[1], values)]);
+    const cards = await Promise.all([nidPrintBlob(values.front, images[0], values, 'front'), nidPrintBlob(values.back, images[1], values, 'back')]);
     result.printImages = await Promise.all(cards.map(dataUrl));
   }
   if (id === 'nid-photo-maker' && !(values.front?.size && values.back?.size)) result.message += ' · NID-এর দুই পাশের ছবি দিন';

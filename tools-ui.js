@@ -1,4 +1,4 @@
-import { mountTool } from './tools-engine.js?v=tools-nid-side-by-side-3';
+import { mountTool } from './tools-engine.js?v=tools-nid-select-region-4';
 import { TOOLS, TOOL_CATEGORIES } from './tools-catalog.js';
 const texts={bn:{all:'সব টুল',count:'টি টুল',search:'টুল খুঁজুন...',empty:'কোনো টুল পাওয়া যায়নি',open:'খুলুন',categories:'ক্যাটাগরি',hint:'আপনার কাজের জন্য প্রয়োজনীয় সব টুল এক জায়গায়।',soon:'এই টুলটির কাজের জায়গা প্রস্তুত করা হচ্ছে।'},en:{all:'All tools',count:'tools',search:'Search tools...',empty:'No tools found',open:'Open tool',categories:'Categories',hint:'Useful tools for everyday work, all in one place.',soon:'The workspace for this tool is being prepared.'}};
 let active='all',query='',language='bn';const root=document.querySelector('[data-tool-directory]'),dialog=document.querySelector('#tool-dialog'),body=document.querySelector('#tool-modal-body');
