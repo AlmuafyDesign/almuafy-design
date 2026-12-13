@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#073f49"><title>Admin · Almuafy Design</title>
   <link rel="stylesheet" href="fonts.css?v=font-fix-20261209">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="brand.css?v=glass-profile-v1">
-  <link rel="stylesheet" href="workspace.css?v=glass-profile-v1"><link rel="stylesheet" href="admin.css?v=auth-fluid-v4">
+  <link rel="stylesheet" href="workspace.css?v=glass-profile-v1"><link rel="stylesheet" href="admin.css?v=seaside-v3">
 </head>
 <body class="admin-body auth-screen">
   <aside class="admin-sidebar">
@@ -16,7 +16,7 @@
   </aside>
   <div class="admin-main">
     <header class="admin-topbar"><button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-expanded="false" aria-label="মেনু খুলুন">☰</button><div class="breadcrumb"><a href="index.html">Almuafy Design</a><span>/</span><b>ড্যাশবোর্ড</b></div><div class="admin-top-actions"><span id="connection-status" class="connection-status">Firebase সংযোগ যাচাই হচ্ছে</span><span class="admin-avatar">A</span></div></header>
-    <div class="auth-water-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+    <canvas id="auth-ocean" class="auth-ocean-canvas" aria-hidden="true"></canvas>
     <main class="admin-wrap">
       <section class="admin-intro"><span class="kicker">ALMUAFY DESIGN · ADMIN WORKSPACE</span><h1 data-i18n="adminTitle">অ্যাডমিন ড্যাশবোর্ড</h1><p data-i18n="adminSubtitle">আপনার ওয়েবসাইটের কনটেন্ট পরিচালনা করুন।</p><figure class="auth-profile-visual"><img src="assets/abdullah-profile.jpg" alt="আব্দুল্লাহ আল মুয়াফি, গ্রাফিক ডিজাইনার" fetchpriority="high"><span class="auth-profile-wash" aria-hidden="true"></span><span class="auth-logo-orbit"><img src="assets/almuafy-logo.jpg" alt="Almuafy Design লোগো"></span><figcaption><b>আব্দুল্লাহ আল মুয়াফি</b><span>GRAPHIC DESIGNER · ALMUAFY DESIGN</span></figcaption></figure></section>
       <section id="setup-notice" class="setup-notice"><b data-i18n="setupTitle">Firebase সংযোগ এখনো প্রস্তুত নয়</b><p data-i18n="setupText">Firebase Authentication এবং Security Rules সেটআপ যাচাই করুন।</p></section>
@@ -64,6 +64,6 @@
       </section>
     </main>
   </div>
-  <div id="toast" role="status" aria-live="polite"></div><script type="module" src="admin.js?v=service-cards-v1"></script>
+      <div id="toast" role="status" aria-live="polite"></div><script type="module" src="admin.js?v=seaside-v2"></script>
 </body>
 </html>
