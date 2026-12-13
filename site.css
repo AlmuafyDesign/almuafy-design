@@ -88,5 +88,28 @@ html[lang="bn"] .process-grid p{color:#465950;font-size:14px;line-height:1.95}
 ::selection{background:#0b7774;color:#fff}
 @media(max-width:760px){.about-section{grid-template-columns:minmax(0,1fr);gap:35px;padding:25px 20px;border-radius:26px}.about-visual{width:min(100%,440px);aspect-ratio:1}.about-copy h2{font-size:clamp(34px,8vw,45px)}html[lang="bn"] .about-copy h2{font-size:clamp(34px,8vw,45px);line-height:1.5}.about-copy>p{font-size:15px;line-height:1.95}.about-seal{width:68px;height:68px;right:17px;top:17px}.about-caption{left:16px;bottom:16px;font-size:9px}.about-tags{margin:20px 0 24px}.nav-install:not([hidden]){min-height:39px;padding-inline:9px;font-size:10px}.process-grid article{padding:18px 14px;border-radius:15px}}
 @media(max-width:520px){.about-section{padding:20px 15px}.about-visual{border-radius:25px;padding:8px}.about-visual>img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:18px}.about-seal{width:62px;height:62px}.about-caption{padding:10px 12px}.about-tags{gap:7px}.about-tags span{font-size:11px;padding:9px 10px}.nav-actions{gap:5px}.nav-install:not([hidden]){padding-inline:8px}}
+/* Premium, editable service cards */
+.services-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:20px}
+.service-card{--service-accent:#12658f;--service-soft:rgba(18,101,143,.10);min-height:286px;overflow:hidden;padding:26px 27px 30px;border:1px solid rgba(255,255,255,.96);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.93),rgba(246,250,248,.80) 60%,rgba(230,241,238,.82));box-shadow:0 18px 42px rgba(20,47,39,.10),inset 0 1px rgba(255,255,255,.98);backdrop-filter:blur(22px) saturate(1.2);transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s,border-color .32s}
+.service-card:before{position:absolute;top:-75px;right:-68px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,var(--service-soft),transparent 70%);content:"";transition:transform .4s}
+.service-card:hover{transform:translateY(-7px);border-color:rgba(255,255,255,1);box-shadow:0 30px 60px rgba(20,47,39,.16),inset 0 1px #fff}
+.service-card:hover:before{transform:scale(1.35)}
+.service-card .service-number{z-index:1;right:22px;top:20px;color:color-mix(in srgb,var(--service-accent),transparent 48%);font-size:10px;letter-spacing:.16em}
+.service-card .service-icon{position:relative;z-index:1;width:58px;height:58px;margin:18px 0 23px;border-color:color-mix(in srgb,var(--service-accent),transparent 76%);border-radius:19px;background:linear-gradient(145deg,#fff,var(--service-soft));color:var(--service-accent);box-shadow:0 8px 20px color-mix(in srgb,var(--service-accent),transparent 88%),inset 0 1px #fff}
+.service-card .service-icon svg{width:31px;height:31px;stroke-width:1.7}
+.service-card h3{position:relative;z-index:1;margin:0 0 9px;color:#17342e;font-size:20px;line-height:1.55}
+.service-card p{position:relative;z-index:1;max-width:310px;margin:0;color:#53675f;font-size:14px;line-height:1.9}
+.service-card .service-line{bottom:23px;left:27px;width:40px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--service-accent),color-mix(in srgb,var(--service-accent),white 45%));transition:width .3s}
+.service-card-glow{position:absolute;right:-48px;bottom:-74px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--service-soft),transparent 70%);pointer-events:none}
+.service-card:hover .service-line{width:70px}
+.service-accent--ocean{--service-accent:#12658f;--service-soft:rgba(18,101,143,.12)}
+.service-accent--mint{--service-accent:#168478;--service-soft:rgba(22,132,120,.12)}
+.service-accent--amber{--service-accent:#ad7020;--service-soft:rgba(190,132,40,.14)}
+.service-accent--rose{--service-accent:#ad4b70;--service-soft:rgba(173,75,112,.12)}
+.service-accent--violet{--service-accent:#6953a6;--service-soft:rgba(105,83,166,.12)}
+body.dark .service-card h3{color:#edf7f3}
+body.dark .service-card p{color:#c1d3cc}
+body.dark .service-card{background:linear-gradient(145deg,rgba(35,57,50,.92),rgba(25,43,39,.82));border-color:#ffffff18}
+@media(max-width:760px){.services-grid{grid-template-columns:1fr;gap:15px}.service-card{min-height:245px;padding:23px 22px 28px;border-radius:21px}.service-card .service-icon{margin:12px 0 18px}.service-card h3{font-size:19px}.service-card p{font-size:14px}.service-card .service-line{left:22px;bottom:19px}}
 html[lang="bn"] .about-copy h2{font-size:clamp(31px,3.5vw,42px);line-height:1.55}
 @media(max-width:760px){html[lang="bn"] .about-copy h2{font-size:clamp(31px,7.4vw,39px);line-height:1.52}}

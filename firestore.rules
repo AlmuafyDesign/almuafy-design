@@ -31,6 +31,21 @@ service cloud.firestore {
         && data.ratioHeight is int && data.ratioHeight >= 1 && data.ratioHeight <= 20
         && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
+    function validService(data) {
+      return data.keys().hasAll([
+        'titleBn', 'titleEn', 'descriptionBn', 'descriptionEn', 'icon',
+        'accent', 'sortOrder', 'active', 'createdAt', 'updatedAt'
+      ])
+        && data.titleBn is string && data.titleBn.size() > 0 && data.titleBn.size() <= 80
+        && data.titleEn is string && data.titleEn.size() > 0 && data.titleEn.size() <= 80
+        && data.descriptionBn is string && data.descriptionBn.size() <= 360
+        && data.descriptionEn is string && data.descriptionEn.size() <= 360
+        && data.icon in ['brand', 'social', 'print', 'web', 'strategy', 'pack', 'photo', 'campaign']
+        && data.accent in ['ocean', 'mint', 'amber', 'rose', 'violet']
+        && data.sortOrder is int && data.sortOrder >= 1 && data.sortOrder <= 99
+        && data.active is bool
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
     function validPublicSettings(data) {
       return data.keys().hasAll([
         'siteNameBn', 'siteNameEn', 'descriptionBn', 'descriptionEn', 'contactUrl',
@@ -110,6 +125,13 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isAdmin() && validPortfolioCategory(request.resource.data);
       allow update: if isAdmin() && validPortfolioCategory(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+    match /services/{serviceId} {
+      allow read: if true;
+      allow create: if isAdmin() && validService(request.resource.data);
+      allow update: if isAdmin() && validService(request.resource.data)
         && request.resource.data.createdAt == resource.data.createdAt;
       allow delete: if isAdmin();
     }
