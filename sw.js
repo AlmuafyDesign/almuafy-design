@@ -1,9 +1,8 @@
-const CACHE_NAME='almuafy-design-shell-v3';
+const CACHE_NAME='almuafy-design-shell-v11';
 const SHELL=[
   '/', '/index.html', '/admin.html', '/manifest.webmanifest',
-  '/fonts.css', '/styles.css', '/brand.css', '/workspace.css', '/admin.css',
-  '/app.js', '/pwa.js', '/tools-ui.js', '/tools-ui.js?v=premium-results-v1', '/tools-catalog.js', '/tools-engine.js', '/tools-engine.js?v=premium-results-v1',
-  '/tools-images.js', '/tools-images.js?v=oppo-install-download-png-v2', '/tools-graphics.js', '/tool-documents.js',
+  '/fonts.css', '/site.css', '/styles.css', '/brand.css', '/workspace.css', '/admin.css',
+  '/app.js', '/pwa.js',
   '/advanced-settings.js', '/admin.js', '/portfolio-admin.js',
   '/firebase-config.js', '/assets/almuafy-logo.jpg', '/assets/almuafy-banner.jpg',
   '/assets/abdullah-profile.jpg', '/assets/fonts/Bornomala.ttf', '/assets/fonts/Inter.ttf',

@@ -1,20 +1,17 @@
 {
   "id": "/",
-  "name": "Almuafy Design — ডিজাইন ও ডিজিটাল টুলস",
+  "name": "Almuafy Design — Graphic Design Portfolio",
   "short_name": "Almuafy Design",
-  "description": "বাংলা ভাষায় ডিজাইন, প্রয়োজনীয় ডিজিটাল টুলস ও রিসোর্স।",
+  "description": "আব্দুল্লাহ আল মুয়াফির গ্রাফিক ডিজাইন, ব্র্যান্ড পরিচিতি ও প্রিন্ট ডিজাইনের পোর্টফোলিও।",
   "lang": "bn-BD",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f6faf8",
+  "background_color": "#f5f5f0",
   "theme_color": "#075783",
   "prefer_related_applications": false,
   "icons": [
     { "src": "/assets/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "/assets/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ],
-  "shortcuts": [
-    { "name": "ডিজিটাল টুলস", "short_name": "টুলস", "url": "/#tools", "icons": [{ "src": "/assets/icons/app-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

@@ -25,7 +25,10 @@ service cloud.firestore {
     function validPublicSettings(data) {
       return data.keys().hasAll([
         'siteNameBn', 'siteNameEn', 'descriptionBn', 'descriptionEn', 'contactUrl',
-        'primaryColor', 'accentColor', 'showPortfolio', 'showTools', 'showAbout',
+        'designerNameBn', 'designerNameEn', 'roleBn', 'roleEn', 'headlineBn', 'headlineEn', 'sloganBn', 'sloganEn',
+        'introBn', 'introEn', 'aboutBn', 'aboutEn', 'profileImageUrl', 'email', 'phone', 'whatsapp',
+        'socialInstagram', 'socialFacebook', 'socialBehance', 'socialLinkedIn',
+        'primaryColor', 'accentColor', 'showPortfolio', 'showAbout',
         'showContact', 'showNotices', 'maintenanceMode', 'maintenanceMessageBn',
         'maintenanceMessageEn', 'defaultLanguage', 'defaultTheme', 'footerTextBn', 'footerTextEn', 'footerContactLabelBn', 'footerContactLabelEn', 'footerContactUrl', 'footerLocationBn', 'footerLocationEn', 'footerRightsBn', 'footerRightsEn', 'updatedAt'
       ])
@@ -34,9 +37,34 @@ service cloud.firestore {
       && data.descriptionBn is string && data.descriptionBn.size() <= 250
       && data.descriptionEn is string && data.descriptionEn.size() <= 250
       && data.contactUrl is string && data.contactUrl.matches('^https://.*$')
+      && data.designerNameBn is string && data.designerNameBn.size() <= 80
+      && data.designerNameEn is string && data.designerNameEn.size() <= 80
+      && data.roleBn is string && data.roleBn.size() <= 80
+      && data.roleEn is string && data.roleEn.size() <= 80
+      && data.headlineBn is string && data.headlineBn.size() <= 160
+      && data.headlineEn is string && data.headlineEn.size() <= 160
+      && data.sloganBn is string && data.sloganBn.size() <= 180
+      && data.sloganEn is string && data.sloganEn.size() <= 180
+      && data.introBn is string && data.introBn.size() <= 500
+      && data.introEn is string && data.introEn.size() <= 500
+      && data.aboutBn is string && data.aboutBn.size() <= 1600
+      && data.aboutEn is string && data.aboutEn.size() <= 1600
+      && data.profileImageUrl is string && data.profileImageUrl.size() <= 2000
+      && (data.profileImageUrl == '' || data.profileImageUrl.matches('^https://.*$'))
+      && data.email is string && data.email.size() <= 120
+      && data.phone is string && data.phone.size() <= 40
+      && data.whatsapp is string && data.whatsapp.size() <= 32
+      && data.socialInstagram is string && data.socialInstagram.size() <= 500
+      && (data.socialInstagram == '' || data.socialInstagram.matches('^https://.*$'))
+      && data.socialFacebook is string && data.socialFacebook.size() <= 500
+      && (data.socialFacebook == '' || data.socialFacebook.matches('^https://.*$'))
+      && data.socialBehance is string && data.socialBehance.size() <= 500
+      && (data.socialBehance == '' || data.socialBehance.matches('^https://.*$'))
+      && data.socialLinkedIn is string && data.socialLinkedIn.size() <= 500
+      && (data.socialLinkedIn == '' || data.socialLinkedIn.matches('^https://.*$'))
       && data.primaryColor is string && data.primaryColor.matches('^#[0-9A-Fa-f]{6}$')
       && data.accentColor is string && data.accentColor.matches('^#[0-9A-Fa-f]{6}$')
-      && data.showPortfolio is bool && data.showTools is bool
+      && data.showPortfolio is bool
       && data.showAbout is bool && data.showContact is bool && data.showNotices is bool
       && data.maintenanceMode is bool
       && data.maintenanceMessageBn is string && data.maintenanceMessageBn.size() <= 180
