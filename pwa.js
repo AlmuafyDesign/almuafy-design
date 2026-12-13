@@ -3,6 +3,7 @@ const installButton=document.querySelector('#install-app');
 const bn=()=>document.documentElement.lang!=='en';
 function updateInstallLabel(){if(installButton)installButton.textContent=bn()?'অ্যাপ ইনস্টল':'Install app'}
 updateInstallLabel();
+if(installButton)installButton.hidden=false;
 new MutationObserver(updateInstallLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(error=>console.warn('App install support could not start.',error)));
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(installButton)installButton.hidden=false});
