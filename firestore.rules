@@ -20,7 +20,16 @@ service cloud.firestore {
       && data.descriptionBn is string && data.descriptionBn.size() <= 1000
       && data.descriptionEn is string && data.descriptionEn.size() <= 1000
       && data.featured is bool && data.published is bool
+      && (!('categoryId' in data) || (data.categoryId is string && data.categoryId.size() <= 128))
       && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+    function validPortfolioCategory(data) {
+      return data.keys().hasAll(['nameBn', 'nameEn', 'ratioWidth', 'ratioHeight', 'createdAt', 'updatedAt'])
+        && data.nameBn is string && data.nameBn.size() > 0 && data.nameBn.size() <= 50
+        && data.nameEn is string && data.nameEn.size() > 0 && data.nameEn.size() <= 50
+        && data.ratioWidth is int && data.ratioWidth >= 1 && data.ratioWidth <= 20
+        && data.ratioHeight is int && data.ratioHeight >= 1 && data.ratioHeight <= 20
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
     function validPublicSettings(data) {
       return data.keys().hasAll([
@@ -94,6 +103,13 @@ service cloud.firestore {
       allow read: if resource.data.published == true || isAdmin();
       allow create: if isAdmin() && validPortfolioItem(request.resource.data);
       allow update: if isAdmin() && validPortfolioItem(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+    match /portfolioCategories/{categoryId} {
+      allow read: if true;
+      allow create: if isAdmin() && validPortfolioCategory(request.resource.data);
+      allow update: if isAdmin() && validPortfolioCategory(request.resource.data)
         && request.resource.data.createdAt == resource.data.createdAt;
       allow delete: if isAdmin();
     }
