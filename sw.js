@@ -1,4 +1,4 @@
-const CACHE_NAME='almuafy-design-shell-v28';
+const CACHE_NAME='almuafy-design-shell-v29';
 const SHELL=[
   '/', '/index.html', '/admin.html', '/manifest.webmanifest',
   '/fonts.css', '/site.css', '/styles.css', '/brand.css', '/workspace.css', '/admin.css',
