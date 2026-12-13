@@ -71,6 +71,17 @@ function removeShadows(ctx, width, height, amount) {
   ctx.putImageData(frame, 0, 0);
 }
 
+function quantizeForPng(ctx, width, height, quality) {
+  const bits = Math.max(5, Math.min(8, Math.round(4 + Math.max(30, Math.min(95, Number(quality ?? 82))) / 25)));
+  const levels = (1 << bits) - 1, frame = ctx.getImageData(0, 0, width, height);
+  for (let i = 0; i < frame.data.length; i += 4) {
+    for (let channel = 0; channel < 3; channel++) {
+      frame.data[i + channel] = Math.round(Math.round(frame.data[i + channel] * levels / 255) * 255 / levels);
+    }
+  }
+  ctx.putImageData(frame, 0, 0);
+}
+
 function dataUrl(blob) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -105,12 +116,9 @@ async function nidPrintBlob(file, image, values, side) {
 }
 
 function mimeFor(id, sourceType) {
-  if (id === 'jpg-to-png' || ['passport-photo-maker', 'nid-photo-maker', 'photo-collage-maker', 'photo-grid-maker'].includes(id)) return ['image/png', 'png'];
-  if (id === 'image-compressor' || id === 'png-to-jpg' || id === 'background-changer') return ['image/jpeg', 'jpg'];
-  if (['image-resizer', 'image-cropper', 'image-blur'].includes(id)) {
-    const mime = sourceType === 'image/webp' ? 'image/webp' : sourceType === 'image/png' ? 'image/png' : 'image/jpeg';
-    return [mime, mime === 'image/jpeg' ? 'jpg' : mime.slice(6)];
-  }
+  // Conversion tools retain their explicitly requested target format. Every
+  // other image tool follows the site's PNG download rule.
+  if (id === 'png-to-jpg') return ['image/jpeg', 'jpg'];
   return ['image/png', 'png'];
 }
 
@@ -178,6 +186,7 @@ export async function processImage(id, values) {
     ctx.save(); ctx.filter = filter(values); ctx.drawImage(images[0], 0, 0, width, height); ctx.restore();
   }
   if (id !== 'background-changer') removeShadows(ctx, width, height, values.shadowRemove);
+  if (id === 'image-compressor') quantizeForPng(ctx, width, height, values.quality);
 
   const [mime, extension] = mimeFor(id, files[0].type), quality = Math.max(.1, Math.min(1, Number(values.quality ?? 82) / 100));
   const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, quality));

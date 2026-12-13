@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "almuafy-design",
     "public": ".",
     "ignore": [
       "firebase.json",
