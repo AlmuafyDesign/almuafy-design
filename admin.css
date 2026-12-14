@@ -142,3 +142,24 @@
   .admin-body .connection-status{max-width:64px;font-size:9px}
   .admin-body .admin-topbar{gap:6px;padding-inline:8px}
 }
+
+/* Keep the admin workspace on the full screen at tablet and zoomed phone widths. */
+@media(max-width:900px){
+  html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+  .admin-body:not(.auth-screen) .admin-menu-toggle{display:grid;place-items:center}
+  .admin-body:not(.auth-screen) .admin-sidebar{z-index:40;width:min(270px,86vw);max-width:86vw;height:100dvh;transform:translateX(-102%);transition:transform .24s ease;overflow-x:hidden;overscroll-behavior:contain;box-shadow:16px 0 50px #082a3333}
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar{transform:translateX(0)}
+  .admin-body:not(.auth-screen).sidebar-open:after{position:fixed;z-index:35;inset:0;background:#092e2d63;backdrop-filter:blur(3px);content:""}
+  .admin-body:not(.auth-screen) .admin-main{width:100%;max-width:100%;margin-left:0!important}
+  .admin-body:not(.auth-screen) .admin-wrap{width:calc(100% - 32px);max-width:100%;margin-inline:auto}
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .brand>span,
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .sidebar-caption,
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .admin-nav-group,
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .admin-nav a span,
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .sidebar-status,
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .sidebar-logout span{display:initial}
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .sidebar-status{display:block}
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .brand{justify-content:flex-start}
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .admin-nav a,
+  .admin-body:not(.auth-screen).sidebar-open .admin-sidebar .sidebar-logout{justify-content:flex-start}
+}

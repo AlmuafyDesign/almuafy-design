@@ -98,3 +98,7 @@ const languageToggle=$('#lang-toggle');languageToggle?.addEventListener('click',
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){$$('.nav-links a').forEach(link=>link.classList.toggle('is-active',link.hash===`#${entry.target.id}`))}}),{rootMargin:'-35% 0px -55% 0px'});['work','services','about','process','contact'].forEach(id=>{const section=document.getElementById(id);if(section)observer.observe(section)})}
 const dialog=$('#project-dialog');dialog?.querySelector('.dialog-close')?.addEventListener('click',()=>dialog.close());dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 applyLanguage();loadPublicSettings();
+
+const keepViewportAtLeft=()=>{if(window.scrollX!==0)window.scrollTo(0,window.scrollY)};
+window.addEventListener('resize',()=>requestAnimationFrame(keepViewportAtLeft),{passive:true});
+window.visualViewport?.addEventListener('resize',()=>requestAnimationFrame(keepViewportAtLeft),{passive:true});

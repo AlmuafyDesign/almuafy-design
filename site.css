@@ -149,3 +149,6 @@ html[lang="bn"] .about-copy h2{font-size:clamp(31px,3.5vw,42px);line-height:1.55
 .admin-body .admin-panel,.admin-body .dashboard-welcome,.admin-body .dashboard-metrics article,.admin-body .settings-group,
 .admin-body .category-manager,.admin-body .category-form,.admin-body .service-form,.admin-body .portfolio-admin-item,
 .admin-body .service-admin-item,.admin-body .portfolio-category-item,.admin-body .notice-item{border-radius:2px}
+
+/* Zoom, orientation changes, and responsive reflow must never leave the page shifted sideways. */
+html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
