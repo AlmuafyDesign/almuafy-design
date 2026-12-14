@@ -90,3 +90,55 @@
 .admin-body.auth-screen .admin-wrap{z-index:2}
 @media(max-width:700px){.admin-body.auth-screen .auth-ocean-canvas{top:62px;height:calc(100% - 62px)}}
 .category-manager{margin:0 0 24px;padding:17px;border:1px solid #d9e9e3;border-radius:15px;background:linear-gradient(145deg,#f8fcfa,#eef7f3)}.category-manager>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#164a48;font-size:16px;font-weight:800;cursor:pointer;list-style:none}.category-manager>summary::-webkit-details-marker{display:none}.category-manager>summary:after{content:'+';display:grid;place-items:center;width:30px;height:30px;border:1px solid #dce9e4;border-radius:10px;background:#fff;color:#0b7774;font-size:19px}.category-manager[open]>summary:after{content:'−'}.category-manager .settings-help{margin:8px 0 14px;font-size:13px;line-height:1.7}.category-form{padding:16px;border:1px solid #e1ece7;border-radius:12px;background:#ffffffc9}.category-size-fields{align-items:end}.category-size-fields input,.category-size-fields select{min-height:46px}.portfolio-category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.portfolio-category-item{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;min-width:0;padding:11px;border:1px solid #e0ebe6;border-radius:12px;background:#fff}.category-ratio-swatch{width:42px;max-height:54px;border:2px solid #3b9085;border-radius:7px;background:linear-gradient(135deg,#def3eb,#eef0fa);box-shadow:0 5px 13px #0b777420}.portfolio-category-copy{display:grid;gap:3px;min-width:0}.portfolio-category-copy b{overflow-wrap:anywhere;color:#174845;font-size:14px}.portfolio-category-copy small{overflow-wrap:anywhere;color:#708780;font-size:11px}.portfolio-category-item .portfolio-admin-actions{flex-wrap:wrap;justify-content:flex-end}.portfolio-category-item .portfolio-admin-actions button{min-height:38px;font-size:12px;padding:8px 10px}
+
+/* Phone-first admin sizing and vertical-only page movement. */
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+  body.admin-body{width:100%;min-width:0;touch-action:pan-y pinch-zoom}
+  .admin-body .admin-sidebar{width:min(270px,86vw);max-width:86vw;height:100dvh;overflow-x:hidden;overscroll-behavior:contain}
+  .admin-body .admin-main,.admin-body .admin-wrap,.admin-body #dashboard,.admin-body .admin-panel,.admin-body .admin-topbar,.admin-body .admin-intro{min-width:0;max-width:100%}
+  .admin-body .admin-wrap{width:calc(100% - 24px);padding:16px 0 38px}
+  .admin-body .admin-topbar{gap:8px;padding-inline:10px}
+  .admin-body .breadcrumb{min-width:0;gap:7px;font-size:11px;white-space:nowrap}
+  .admin-body .admin-top-actions{min-width:0;gap:7px}
+  .admin-body .connection-status{max-width:104px;font-size:10px}
+  .admin-body .admin-avatar{width:32px;height:32px;flex:none}
+  .admin-intro{margin-bottom:14px}
+  .admin-intro h1{font-size:clamp(22px,6vw,30px);line-height:1.4;overflow-wrap:anywhere}
+  .admin-body #dashboard{gap:12px}
+  .dashboard-welcome{flex-wrap:wrap;gap:10px;padding:13px}
+  .dashboard-welcome h2{font-size:19px;line-height:1.45;overflow-wrap:anywhere}
+  .dashboard-welcome p{font-size:12px;line-height:1.65}
+  .dashboard-metrics{grid-template-columns:1fr;gap:10px}
+  .dashboard-metrics article{min-height:0;padding:13px}
+  .admin-body .admin-panel{padding:12px;margin-inline:0;border-radius:2px;backdrop-filter:none}
+  .panel-heading{align-items:flex-start;flex-wrap:wrap;gap:8px}
+  .panel-heading h3{font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+  .panel-hint{max-width:100%;font-size:10px}
+  .settings-save-top{width:100%;min-height:44px;font-size:12px}
+  .settings-grid,.settings-fields,.admin-body .form-row{grid-template-columns:minmax(0,1fr);min-width:0}
+  .settings-group,.category-manager,.category-form,.service-form,.portfolio-admin-item,.service-admin-item,.portfolio-category-item,.notice-item{min-width:0;max-width:100%;border-radius:2px}
+  .settings-group,.category-manager{padding:12px}
+  .settings-group summary,.category-manager>summary{gap:8px;font-size:14px;line-height:1.5}
+  .settings-fields label,.admin-body .admin-form label{min-width:0;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+  .settings-fields input:not([type=checkbox]):not([type=color]),.settings-fields textarea,.settings-fields select,.admin-body .admin-form input,.admin-body .admin-form textarea,.admin-body .admin-form select{min-width:0;max-width:100%;font-size:16px}
+  .settings-actions{align-items:stretch;flex-direction:column;gap:8px}
+  .settings-actions button{width:100%;min-height:44px}
+  .portfolio-admin-list,.service-admin-list,.portfolio-category-list{grid-template-columns:minmax(0,1fr)}
+  .portfolio-admin-item{grid-template-columns:54px minmax(0,1fr);gap:9px;padding:9px}
+  .portfolio-admin-thumb{width:54px;height:54px}
+  .portfolio-admin-copy{min-width:0;overflow-wrap:anywhere}
+  .portfolio-admin-actions{grid-column:2;flex-wrap:wrap;justify-content:flex-start}
+  .portfolio-admin-actions button,.service-admin-actions button{min-height:40px}
+  .admin-body .auth-panel,.admin-body .maintenance-card{max-width:100%;border-radius:2px}
+}
+
+/* Keep admin panels and content cards crisp with the requested subtle corners. */
+.admin-body .admin-panel,.admin-body .dashboard-welcome,.admin-body .dashboard-metrics article,.admin-body .settings-group,
+.admin-body .category-manager,.admin-body .category-form,.admin-body .service-form,.admin-body .portfolio-admin-item,
+.admin-body .service-admin-item,.admin-body .portfolio-category-item,.admin-body .notice-item,.admin-body.auth-screen .auth-panel{border-radius:2px}
+@media(max-width:380px){
+  .admin-body .breadcrumb a,.admin-body .breadcrumb b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .admin-body .connection-status{max-width:64px;font-size:9px}
+  .admin-body .admin-topbar{gap:6px;padding-inline:8px}
+}

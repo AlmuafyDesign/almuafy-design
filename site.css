@@ -125,3 +125,27 @@ html[lang="bn"] .about-copy h2{font-size:clamp(31px,3.5vw,42px);line-height:1.55
 .dialog-project-image img{cursor:pointer}.watermark-context-menu{position:fixed;z-index:120;min-width:250px;padding:6px;border:1px solid rgba(255,255,255,.86);border-radius:15px;background:rgba(250,253,251,.92);box-shadow:0 16px 40px rgba(15,39,32,.2);backdrop-filter:blur(18px) saturate(1.15)}
 .watermark-context-menu a{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;color:#174640;font-size:13px;font-weight:750;text-decoration:none}.watermark-context-menu a:hover{background:linear-gradient(110deg,#e1f1eb,#e4edf8)}.watermark-context-menu a[aria-disabled=true]{opacity:.65;pointer-events:none}
 .site-toast{opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s,transform .22s}.site-toast.show{opacity:1;transform:translateY(0)}
+
+/* Mobile app-like layout: keep the page vertically scrollable and inside the screen. */
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+  body{touch-action:pan-y pinch-zoom}
+  img,svg,video,canvas{max-width:100%}
+  .section-wrap{width:calc(100% - 32px);max-width:620px}
+  .hero h1{font-size:clamp(32px,8.4vw,46px);line-height:1.4}
+  .section-heading h2,.about-copy h2,.contact-copy h2{font-size:clamp(25px,7vw,36px);line-height:1.45}
+  .work-visual,.work-card:nth-child(3n+2) .work-visual,.service-card,.process-grid article,.public-notice,.portfolio-empty,.maintenance-card{border-radius:2px}
+  .service-card{min-height:0;padding:17px 16px 23px}
+  .service-card .service-icon{width:44px;height:44px;margin:4px 0 13px;border-radius:2px}
+  .service-card .service-icon svg{width:24px;height:24px}
+  .service-card h3{font-size:17px;line-height:1.5}
+  .service-card p,.work-copy p{font-size:12px;line-height:1.7}
+  .portfolio-grid{gap:12px}
+  .work-copy h3{font-size:13px;line-height:1.45}
+}
+
+/* Subtle 2px corners on actual content cards across screens. */
+.work-visual,.work-card:nth-child(3n+2) .work-visual,.service-card,.process-grid article,.public-notice,.portfolio-empty,.maintenance-card,
+.admin-body .admin-panel,.admin-body .dashboard-welcome,.admin-body .dashboard-metrics article,.admin-body .settings-group,
+.admin-body .category-manager,.admin-body .category-form,.admin-body .service-form,.admin-body .portfolio-admin-item,
+.admin-body .service-admin-item,.admin-body .portfolio-category-item,.admin-body .notice-item{border-radius:2px}
