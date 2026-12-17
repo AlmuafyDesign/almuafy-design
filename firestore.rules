@@ -36,6 +36,7 @@ service cloud.firestore {
         && data.nameEn is string && data.nameEn.size() > 0 && data.nameEn.size() <= 50
         && data.ratioWidth is int && data.ratioWidth >= 1 && data.ratioWidth <= 20
         && data.ratioHeight is int && data.ratioHeight >= 1 && data.ratioHeight <= 20
+        && (!('sortOrder' in data) || (data.sortOrder is int && data.sortOrder >= 1 && data.sortOrder <= 200))
         && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
     function validService(data) {

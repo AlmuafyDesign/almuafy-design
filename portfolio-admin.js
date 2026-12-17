@@ -36,6 +36,12 @@ function categoryFor(item) {
     || null;
 }
 
+function compareCategories(a, b) {
+  const orderA = Number(a.sortOrder) || Number.MAX_SAFE_INTEGER;
+  const orderB = Number(b.sortOrder) || Number.MAX_SAFE_INTEGER;
+  return orderA - orderB || String(a.nameBn || '').localeCompare(String(b.nameBn || ''), 'bn');
+}
+
 function populateCategorySelects(selectedId = '') {
   const bn = $('portfolio-category-bn');
   const en = $('portfolio-category-en');
@@ -49,11 +55,12 @@ function populateCategorySelects(selectedId = '') {
 
 function renderCategories() {
   const root = $('portfolio-category-list');
-  root.innerHTML = categories.length ? categories.map((category) => {
+  root.innerHTML = categories.length ? categories.map((category, index) => {
     const width = Number(category.ratioWidth) || 4;
     const height = Number(category.ratioHeight) || 5;
+    const order = Number(category.sortOrder) || index + 1;
     const count = portfolioItems.filter((item) => item.categoryId === category.id || (!item.categoryId && item.categoryBn === category.nameBn && item.categoryEn === category.nameEn)).length;
-    return `<article class="portfolio-category-item"><span class="category-ratio-swatch" style="aspect-ratio:${width}/${height}"></span><div class="portfolio-category-copy"><b>${escapeHtml(category.nameBn)}</b><small>${escapeHtml(category.nameEn)} · ${width}:${height} · ${count}টি কাজ</small></div><div class="portfolio-admin-actions"><button type="button" data-category-edit="${escapeHtml(category.id)}">সম্পাদনা</button><button type="button" class="delete" data-category-delete="${escapeHtml(category.id)}">মুছুন</button></div></article>`;
+    return `<article class="portfolio-category-item"><span class="category-ratio-swatch" data-order="${order}" style="aspect-ratio:${width}/${height}"></span><div class="portfolio-category-copy"><b>${escapeHtml(category.nameBn)}</b><small>ক্রম ${order} · ${escapeHtml(category.nameEn)} · ${width}:${height} · ${count}টি কাজ</small></div><div class="portfolio-admin-actions"><button type="button" data-category-edit="${escapeHtml(category.id)}">সম্পাদনা</button><button type="button" class="delete" data-category-delete="${escapeHtml(category.id)}">মুছুন</button></div></article>`;
   }).join('') : '<p class="empty-notices">এখনো কোনো ক্যাটাগরি নেই। নাম ও কার্ডের অনুপাত দিয়ে প্রথমটি যোগ করুন।</p>';
 
   root.querySelectorAll('[data-category-edit]').forEach((button) => button.addEventListener('click', () => {
@@ -65,6 +72,7 @@ function renderCategories() {
     $('category-name-en').value = category.nameEn;
     $('category-ratio-width').value = category.ratioWidth || 4;
     $('category-ratio-height').value = category.ratioHeight || 5;
+    $('category-order').value = category.sortOrder || categories.findIndex((entry) => entry.id === category.id) + 1;
     $('category-ratio-preset').value = 'custom';
     $('category-save').textContent = 'ক্যাটাগরির পরিবর্তন সংরক্ষণ করুন';
     $('category-cancel').hidden = false;
@@ -80,7 +88,11 @@ function renderCategories() {
     if (!confirm(`“${category.nameBn}” ক্যাটাগরিটি মুছে দেবেন?`)) return;
     try {
       await deleteDoc(doc(database, 'portfolioCategories', category.id));
-      categories = categories.filter((item) => item.id !== category.id);
+      categories = categories.filter((item) => item.id !== category.id).sort(compareCategories);
+      const batch = writeBatch(database);
+      categories.forEach((item, index) => batch.update(doc(database, 'portfolioCategories', item.id), { sortOrder: index + 1, updatedAt: serverTimestamp() }));
+      await batch.commit();
+      categories = categories.map((item, index) => ({ ...item, sortOrder: index + 1 }));
       renderCategories(); populateCategorySelects();
       $('category-message').textContent = 'ক্যাটাগরিটি মুছে ফেলা হয়েছে।';
     } catch (error) { $('category-message').textContent = `মুছতে সমস্যা হয়েছে: ${error.message}`; }
@@ -104,7 +116,7 @@ async function migrateLegacyCategories() {
 
   for (const pair of pairs.values()) {
     if (categories.some((category) => category.nameBn === pair.bn && category.nameEn === pair.en)) continue;
-    const saved = { nameBn: pair.bn || pair.en, nameEn: pair.en || pair.bn, ratioWidth: 4, ratioHeight: 5, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
+    const saved = { nameBn: pair.bn || pair.en, nameEn: pair.en || pair.bn, ratioWidth: 4, ratioHeight: 5, sortOrder: categories.length + 1, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
     const created = await addDoc(collection(database, 'portfolioCategories'), saved);
     categories.push({ ...saved, id: created.id, createdAt: new Date(), updatedAt: new Date() });
   }
@@ -119,7 +131,13 @@ async function migrateLegacyCategories() {
     await batch.commit();
   }
   if (updates.length) portfolioItems = portfolioItems.map((item) => ({ ...item, ...(updates.find((entry) => entry.id === item.id) || {}) }));
-  categories.sort((a, b) => a.nameBn.localeCompare(b.nameBn, 'bn'));
+  categories.sort(compareCategories);
+  if (categories.some((category, index) => Number(category.sortOrder) !== index + 1)) {
+    const batch = writeBatch(database);
+    categories.forEach((category, index) => batch.update(doc(database, 'portfolioCategories', category.id), { sortOrder: index + 1, updatedAt: serverTimestamp() }));
+    await batch.commit();
+    categories = categories.map((category, index) => ({ ...category, sortOrder: index + 1 }));
+  }
   populateCategorySelects(); renderCategories();
 }
 
@@ -128,6 +146,7 @@ function resetCategoryForm(message = '') {
   $('category-edit-id').value = '';
   $('category-ratio-width').value = 4;
   $('category-ratio-height').value = 5;
+  $('category-order').value = Math.min(200, categories.length + 1);
   editingCategoryId = null;
   $('category-cancel').hidden = true;
   $('category-save').textContent = 'ক্যাটাগরি সংরক্ষণ করুন';
@@ -217,12 +236,20 @@ export async function setupPortfolioAdmin(db) {
       const nameEn = $('category-name-en').value.trim();
       const ratioWidth = Number($('category-ratio-width').value);
       const ratioHeight = Number($('category-ratio-height').value);
-      if (!nameBn || !nameEn || !Number.isInteger(ratioWidth) || !Number.isInteger(ratioHeight) || ratioWidth < 1 || ratioHeight < 1 || ratioWidth > 20 || ratioHeight > 20) { $('category-message').textContent = 'বাংলা/ইংরেজি নাম এবং ১–২০ এর মধ্যে পূর্ণসংখ্যার অনুপাত দিন।'; return; }
+      const requestedOrder = Number($('category-order').value);
+      if (!nameBn || !nameEn || !Number.isInteger(ratioWidth) || !Number.isInteger(ratioHeight) || ratioWidth < 1 || ratioHeight < 1 || ratioWidth > 20 || ratioHeight > 20 || !Number.isInteger(requestedOrder) || requestedOrder < 1 || requestedOrder > 200) { $('category-message').textContent = 'নাম, ১–২০০ এর serial এবং ১–২০ এর মধ্যে পূর্ণসংখ্যার card ratio দিন।'; return; }
       if (categories.some((category) => category.id !== editingCategoryId && category.nameBn.toLowerCase() === nameBn.toLowerCase() && category.nameEn.toLowerCase() === nameEn.toLowerCase())) { $('category-message').textContent = 'এই ক্যাটাগরিটি আগে থেকেই আছে।'; return; }
-      const data = { nameBn, nameEn, ratioWidth, ratioHeight, updatedAt: serverTimestamp() };
+      const data = { nameBn, nameEn, ratioWidth, ratioHeight, sortOrder: requestedOrder, updatedAt: serverTimestamp() };
       try {
+        let targetId = editingCategoryId;
         if (editingCategoryId) await updateDoc(doc(database, 'portfolioCategories', editingCategoryId), data);
-        else { data.createdAt = serverTimestamp(); await addDoc(collection(database, 'portfolioCategories'), data); }
+        else { data.createdAt = serverTimestamp(); const created = await addDoc(collection(database, 'portfolioCategories'), data); targetId = created.id; }
+        const reordered = categories.filter((item) => item.id !== targetId).sort(compareCategories);
+        const newCategory = { id: targetId, nameBn, nameEn, ratioWidth, ratioHeight, sortOrder: requestedOrder };
+        reordered.splice(Math.min(requestedOrder - 1, reordered.length), 0, newCategory);
+        const batch = writeBatch(database);
+        reordered.forEach((item, index) => batch.update(doc(database, 'portfolioCategories', item.id), { sortOrder: index + 1, updatedAt: serverTimestamp() }));
+        await batch.commit();
         await migrateLegacyCategories();
         resetCategoryForm(editingCategoryId ? 'ক্যাটাগরির পরিবর্তন সংরক্ষিত হয়েছে।' : 'নতুন ক্যাটাগরি যোগ হয়েছে.');
         await loadPortfolio();
