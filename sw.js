@@ -1,9 +1,9 @@
-const CACHE_NAME='almuafy-design-shell-v31';
+const CACHE_NAME='almuafy-design-shell-v33';
 const SHELL=[
   '/', '/index.html', '/admin.html', '/manifest.webmanifest',
-  '/fonts.css', '/site.css', '/styles.css', '/brand.css', '/workspace.css', '/admin.css',
-  '/app.js', '/pwa.js',
-  '/advanced-settings.js', '/admin.js', '/portfolio-admin.js',
+  '/fonts.css', '/site.css?v=direct-image-input-v1', '/styles.css', '/brand.css', '/workspace.css', '/admin.css?v=direct-image-input-v1',
+  '/app.js?v=direct-image-input-v1', '/admin.js?v=direct-image-input-v1', '/portfolio-admin.js?v=direct-image-input-v1', '/service-admin.js?v=direct-image-input-v1', '/image-upload.js?v=direct-image-input-v1', '/pwa.js',
+  '/advanced-settings.js',
   '/firebase-config.js', '/assets/almuafy-logo.jpg', '/assets/almuafy-banner.jpg',
   '/assets/abdullah-profile.jpg', '/assets/fonts/Bornomala.ttf', '/assets/fonts/Inter.ttf',
   '/assets/icons/app-192.png', '/assets/icons/app-512.png'

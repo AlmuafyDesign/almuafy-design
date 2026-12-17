@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#073f49"><title>Admin · Almuafy Design</title>
   <link rel="stylesheet" href="fonts.css?v=font-fix-20261209">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="brand.css?v=glass-profile-v1">
-  <link rel="stylesheet" href="workspace.css?v=glass-profile-v1"><link rel="stylesheet" href="admin.css?v=mobile-view-fix-v2">
+  <link rel="stylesheet" href="workspace.css?v=glass-profile-v1"><link rel="stylesheet" href="admin.css?v=direct-image-input-v1">
 </head>
 <body class="admin-body auth-screen">
   <aside class="admin-sidebar">
@@ -33,6 +33,8 @@
             <input id="service-edit-id" type="hidden">
             <div class="form-row"><label>সেবার নাম (বাংলা)<input id="service-title-bn" maxlength="80" required></label><label>Service title (English)<input id="service-title-en" maxlength="80" required></label></div>
             <div class="form-row"><label>সংক্ষিপ্ত বিবরণ (বাংলা)<textarea id="service-description-bn" maxlength="360" rows="3" required></textarea></label><label>Short description (English)<textarea id="service-description-en" maxlength="360" rows="3" required></textarea></label></div>
+            <label class="image-upload-field">সেবা কার্ডের ছবি<input id="service-image-file" type="file" accept="image/*"><small>ছবি বেছে নিলেই preview দেখা যাবে। PNG, JPG বা WebP · সর্বোচ্চ ২০ MB।</small></label>
+            <div id="service-image-preview-wrap" class="image-upload-preview" hidden><img id="service-image-preview" alt="সেবা কার্ডের ছবির preview"><span>সেবা কার্ডের ছবির preview</span><button id="service-image-clear" type="button">ছবি সরান</button></div>
             <div class="form-row service-options">
               <label>কাজের সঙ্গে মানানসই আইকন<select id="service-icon"><option value="brand">ব্র্যান্ড / পেন্সিল</option><option value="social">সোশ্যাল মিডিয়া</option><option value="print">প্রিন্ট / ডকুমেন্ট</option><option value="web">ওয়েবসাইট</option><option value="strategy">কৌশল / পরিকল্পনা</option><option value="pack">প্যাকেজিং</option><option value="photo">ফটোগ্রাফি</option><option value="campaign">ক্যাম্পেইন</option></select></label>
               <label>কার্ডের রঙ<select id="service-accent"><option value="ocean">Ocean blue</option><option value="mint">Mint green</option><option value="amber">Warm amber</option><option value="rose">Rose</option><option value="violet">Violet</option></select></label>
@@ -50,8 +52,8 @@
           <form id="portfolio-form" class="admin-form portfolio-form">
             <div class="form-row"><label>প্রজেক্টের নাম (বাংলা)<input id="portfolio-title-bn" maxlength="100" required></label><label>Project title (English)<input id="portfolio-title-en" maxlength="100" required></label></div>
             <div class="form-row"><label>পোর্টফোলিও ক্যাটাগরি (বাংলা)<select id="portfolio-category-bn" required></select></label><label>Portfolio category (English)<select id="portfolio-category-en" required></select></label></div>
-            <label>Preview image HTTPS URL<input id="portfolio-image" type="url" inputmode="url" placeholder="https://example.com/design.jpg" required></label>
-            <p class="form-help">Spark প্ল্যানে Firebase Storage ব্যবহার না করে, আগে থেকে publish করা HTTPS image URL দিন। URL-টি অবশ্যই আপনার ব্যবহার করার অধিকার থাকা ছবির হতে হবে।</p>
+            <label class="image-upload-field">প্রজেক্টের ছবি বাছুন<input id="portfolio-image-file" type="file" accept="image/*"><small>ছবি বেছে নিলেই preview দেখা যাবে। PNG, JPG বা WebP · সর্বোচ্চ ২০ MB।</small></label>
+            <div id="portfolio-image-preview-wrap" class="image-upload-preview" hidden><img id="portfolio-image-preview" alt="প্রজেক্ট ছবির preview"><span>প্রজেক্ট ছবির preview</span></div>
             <div class="form-row"><label>বর্ণনা (বাংলা)<textarea id="portfolio-description-bn" maxlength="1000" rows="3"></textarea></label><label>Description (English)<textarea id="portfolio-description-en" maxlength="1000" rows="3"></textarea></label></div>
             <div class="portfolio-options"><label class="check-label"><input id="portfolio-featured" type="checkbox"><span>নির্বাচিত কাজ</span></label><label class="check-label"><input id="portfolio-published" type="checkbox"><span>প্রকাশিত</span></label></div>
             <div class="form-actions"><button id="portfolio-save">প্রজেক্ট সংরক্ষণ করুন</button><button type="button" id="portfolio-cancel" class="button secondary" hidden>সম্পাদনা বাতিল</button></div>
@@ -64,6 +66,6 @@
       </section>
     </main>
   </div>
-      <div id="toast" role="status" aria-live="polite"></div><script type="module" src="admin.js?v=mobile-view-fix-v2"></script>
+      <div id="toast" role="status" aria-live="polite"></div><script type="module" src="admin.js?v=direct-image-input-v1"></script>
 </body>
 </html>

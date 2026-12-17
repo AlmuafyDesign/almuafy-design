@@ -7,6 +7,11 @@ service cloud.firestore {
         && request.auth.token.email == 'abd2238551@gmail.com'
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    function validImageData(data) {
+      return data is string
+        && data.size() <= 600000
+        && data.matches('^data:image/webp;base64,[A-Za-z0-9+/=]+$');
+    }
     function validPortfolioItem(data) {
       return data.keys().hasAll([
         'titleBn', 'titleEn', 'categoryBn', 'categoryEn', 'imageUrl',
@@ -16,7 +21,9 @@ service cloud.firestore {
       && data.titleEn is string && data.titleEn.size() <= 100
       && data.categoryBn is string && data.categoryBn.size() <= 50
       && data.categoryEn is string && data.categoryEn.size() <= 50
-      && data.imageUrl is string && data.imageUrl.size() <= 2000 && data.imageUrl.matches('^https://.*$')
+      && data.imageUrl is string && data.imageUrl.size() <= 2000
+      && ((data.imageUrl.matches('^https://.*$')) || (data.imageUrl == '' && ('imageData' in data) && validImageData(data.imageData)))
+      && (!('imageData' in data) || validImageData(data.imageData))
       && data.descriptionBn is string && data.descriptionBn.size() <= 1000
       && data.descriptionEn is string && data.descriptionEn.size() <= 1000
       && data.featured is bool && data.published is bool
@@ -44,6 +51,7 @@ service cloud.firestore {
         && data.accent in ['ocean', 'mint', 'amber', 'rose', 'violet']
         && data.sortOrder is int && data.sortOrder >= 1 && data.sortOrder <= 99
         && data.active is bool
+        && (!('imageData' in data) || data.imageData == '' || validImageData(data.imageData))
         && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
     function validPublicSettings(data) {

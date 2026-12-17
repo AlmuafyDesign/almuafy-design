@@ -17,7 +17,7 @@ A bilingual portfolio for graphic design, brand identity, and print design. Fire
 - Use the grouped settings panels and responsive sidebar navigation to move between dashboard sections.
 - Firestore rules deny access by default; only the approved admin can change private content and settings.
 
-Portfolio images must be supplied as HTTPS image URLs. The Spark project does not use Firebase Storage. Only use images you have permission to publish.
+New portfolio and service images are selected directly from the admin form, compressed in the browser to WebP (maximum 430 KB each), and stored on the matching Firestore document so they appear on the public site without a separate image host. Older HTTPS portfolio image links remain supported. Only upload images you have permission to publish. Firebase Storage requires the Blaze pay-as-you-go plan; this project keeps direct image input on the current Firestore setup and does not change billing.
 
 ## Hosting
 
