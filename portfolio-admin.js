@@ -155,6 +155,9 @@ function resetCategoryForm(message = '') {
 
 function resetForm(message = '') {
   $('portfolio-form').reset();
+  $('portfolio-client-fields').hidden = true;
+  $('portfolio-client-bn').required = false;
+  $('portfolio-client-en').required = false;
   selectedPortfolioImage = '';
   editingPortfolioImage = '';
   editingPortfolioImageUrl = '';
@@ -178,6 +181,12 @@ function beginEdit(item) {
   updatePortfolioPreview(editingPortfolioImage || editingPortfolioImageUrl);
   $('portfolio-description-bn').value = item.descriptionBn || '';
   $('portfolio-description-en').value = item.descriptionEn || '';
+  $('portfolio-client-work').checked = Boolean(item.clientWork);
+  $('portfolio-client-bn').value = item.clientNameBn || '';
+  $('portfolio-client-en').value = item.clientNameEn || '';
+  $('portfolio-client-fields').hidden = !item.clientWork;
+  $('portfolio-client-bn').required = Boolean(item.clientWork);
+  $('portfolio-client-en').required = Boolean(item.clientWork);
   $('portfolio-featured').checked = Boolean(item.featured);
   $('portfolio-published').checked = Boolean(item.published);
   $('portfolio-save').textContent = 'পরিবর্তন সংরক্ষণ করুন';
@@ -195,7 +204,7 @@ async function loadPortfolio() {
       const item = { ...entry.data(), id: entry.id };
       const image = portfolioImageSource(item);
       const category = categoryFor(item);
-      return `<article class="portfolio-admin-item"><div class="portfolio-admin-thumb">${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy">` : '<span>ছবির লিংকটি সঠিক নয়</span>'}</div><div class="portfolio-admin-copy"><small>${escapeHtml(category?.nameBn || item.categoryBn || '')} · ${item.published ? 'প্রকাশিত' : 'খসড়া'}${item.featured ? ' · নির্বাচিত' : ''}</small><h4>${escapeHtml(item.titleBn || '')}</h4><p>${escapeHtml(item.titleEn || '')}</p></div><div class="portfolio-admin-actions"><button type="button" data-edit="${escapeHtml(item.id)}">সম্পাদনা</button><button type="button" class="delete" data-delete="${escapeHtml(item.id)}">মুছুন</button></div></article>`;
+      return `<article class="portfolio-admin-item"><div class="portfolio-admin-thumb">${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy">` : '<span>ছবির লিংকটি সঠিক নয়</span>'}</div><div class="portfolio-admin-copy"><small>${escapeHtml(category?.nameBn || item.categoryBn || '')} · ${item.published ? 'প্রকাশিত' : 'খসড়া'}${item.featured ? ' · নির্বাচিত' : ''}${item.clientWork ? ` · Client: ${escapeHtml(item.clientNameBn || item.clientNameEn || '')}` : ''}</small><h4>${escapeHtml(item.titleBn || '')}</h4><p>${escapeHtml(item.titleEn || '')}</p></div><div class="portfolio-admin-actions"><button type="button" data-edit="${escapeHtml(item.id)}">সম্পাদনা</button><button type="button" class="delete" data-delete="${escapeHtml(item.id)}">মুছুন</button></div></article>`;
     }).join('');
     root.querySelectorAll('[data-edit]').forEach((button) => button.addEventListener('click', () => {
       const item = snapshot.docs.find((entry) => entry.id === button.dataset.edit)?.data();
@@ -258,6 +267,12 @@ export async function setupPortfolioAdmin(db) {
     $('category-cancel').addEventListener('click', () => resetCategoryForm());
     $('portfolio-category-bn').addEventListener('change', () => { $('portfolio-category-en').value = $('portfolio-category-bn').value; });
     $('portfolio-category-en').addEventListener('change', () => { $('portfolio-category-bn').value = $('portfolio-category-en').value; });
+    $('portfolio-client-work').addEventListener('change', () => {
+      const enabled = $('portfolio-client-work').checked;
+      $('portfolio-client-fields').hidden = !enabled;
+      $('portfolio-client-bn').required = enabled;
+      $('portfolio-client-en').required = enabled;
+    });
 
     $('portfolio-form').addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -266,10 +281,15 @@ export async function setupPortfolioAdmin(db) {
       if (!imageData && !imageUrl) { $('portfolio-message').textContent = 'প্রজেক্টের জন্য একটি ছবি বাছুন।'; return; }
       const category = categories.find((item) => item.id === $('portfolio-category-bn').value);
       if (!category) { $('portfolio-message').textContent = 'আগে ক্যাটাগরি যোগ করে একটি ক্যাটাগরি বাছুন।'; return; }
+      const clientWork = $('portfolio-client-work').checked;
+      const clientNameBn = $('portfolio-client-bn').value.trim();
+      const clientNameEn = $('portfolio-client-en').value.trim();
+      if (clientWork && (!clientNameBn || !clientNameEn)) { $('portfolio-message').textContent = 'Client work দেখাতে ক্লায়েন্টের বাংলা ও ইংরেজি নাম দিন।'; return; }
       const fields = {
         titleBn: $('portfolio-title-bn').value.trim(), titleEn: $('portfolio-title-en').value.trim(),
         categoryId: category.id, categoryBn: category.nameBn, categoryEn: category.nameEn, imageUrl,
         descriptionBn: $('portfolio-description-bn').value.trim(), descriptionEn: $('portfolio-description-en').value.trim(),
+        clientWork, clientNameBn, clientNameEn,
         featured: $('portfolio-featured').checked, published: $('portfolio-published').checked, updatedAt: serverTimestamp()
       };
       if (imageData) fields.imageData = imageData;

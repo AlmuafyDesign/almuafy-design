@@ -1,8 +1,8 @@
-const CACHE_NAME='almuafy-design-shell-v36';
+const CACHE_NAME='almuafy-design-shell-v37';
 const SHELL=[
   '/', '/index.html', '/admin.html', '/manifest.webmanifest',
-  '/fonts.css', '/site.css?v=process-glass-v1', '/styles.css', '/brand.css', '/workspace.css', '/admin.css?v=direct-image-input-v1',
-  '/app.js?v=contact-copy-v1', '/admin.js?v=direct-image-input-v1', '/portfolio-admin.js?v=category-order-v1', '/service-admin.js?v=direct-image-input-v1', '/image-upload.js?v=direct-image-input-v1', '/pwa.js',
+  '/fonts.css', '/site.css?v=client-work-v1', '/styles.css', '/brand.css', '/workspace.css', '/admin.css?v=direct-image-input-v1',
+  '/app.js?v=client-work-v1', '/admin.js?v=client-work-v1', '/portfolio-admin.js?v=client-work-v1', '/service-admin.js?v=direct-image-input-v1', '/image-upload.js?v=direct-image-input-v1', '/pwa.js',
   '/advanced-settings.js',
   '/firebase-config.js', '/assets/almuafy-logo.jpg', '/assets/almuafy-banner.jpg',
   '/assets/abdullah-profile.jpg', '/assets/fonts/Bornomala.ttf', '/assets/fonts/Inter.ttf',

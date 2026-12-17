@@ -28,6 +28,10 @@ service cloud.firestore {
       && data.descriptionEn is string && data.descriptionEn.size() <= 1000
       && data.featured is bool && data.published is bool
       && (!('categoryId' in data) || (data.categoryId is string && data.categoryId.size() <= 128))
+      && (!('clientWork' in data) || data.clientWork is bool)
+      && (!('clientNameBn' in data) || (data.clientNameBn is string && data.clientNameBn.size() <= 80))
+      && (!('clientNameEn' in data) || (data.clientNameEn is string && data.clientNameEn.size() <= 80))
+      && (!('clientWork' in data) || data.clientWork == false || ((data.clientNameBn is string && data.clientNameBn.size() > 0) && (data.clientNameEn is string && data.clientNameEn.size() > 0)))
       && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
     function validPortfolioCategory(data) {

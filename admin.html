@@ -52,10 +52,11 @@
           <form id="portfolio-form" class="admin-form portfolio-form">
             <div class="form-row"><label>প্রজেক্টের নাম (বাংলা)<input id="portfolio-title-bn" maxlength="100" required></label><label>Project title (English)<input id="portfolio-title-en" maxlength="100" required></label></div>
             <div class="form-row"><label>পোর্টফোলিও ক্যাটাগরি (বাংলা)<select id="portfolio-category-bn" required></select></label><label>Portfolio category (English)<select id="portfolio-category-en" required></select></label></div>
+            <div class="form-row portfolio-client-fields" id="portfolio-client-fields" hidden><label>ক্লায়েন্টের নাম (বাংলা)<input id="portfolio-client-bn" maxlength="80"></label><label>Client / brand name (English)<input id="portfolio-client-en" maxlength="80"></label></div>
             <label class="image-upload-field">প্রজেক্টের ছবি বাছুন<input id="portfolio-image-file" type="file" accept="image/*"><small>ছবি বেছে নিলেই preview দেখা যাবে। PNG, JPG বা WebP · সর্বোচ্চ ২০ MB।</small></label>
             <div id="portfolio-image-preview-wrap" class="image-upload-preview" hidden><img id="portfolio-image-preview" alt="প্রজেক্ট ছবির preview"><span>প্রজেক্ট ছবির preview</span></div>
             <div class="form-row"><label>বর্ণনা (বাংলা)<textarea id="portfolio-description-bn" maxlength="1000" rows="3"></textarea></label><label>Description (English)<textarea id="portfolio-description-en" maxlength="1000" rows="3"></textarea></label></div>
-            <div class="portfolio-options"><label class="check-label"><input id="portfolio-featured" type="checkbox"><span>নির্বাচিত কাজ</span></label><label class="check-label"><input id="portfolio-published" type="checkbox"><span>প্রকাশিত</span></label></div>
+            <div class="portfolio-options"><label class="check-label"><input id="portfolio-client-work" type="checkbox"><span>Client work হিসেবে দেখান</span></label><label class="check-label"><input id="portfolio-featured" type="checkbox"><span>নির্বাচিত কাজ</span></label><label class="check-label"><input id="portfolio-published" type="checkbox"><span>প্রকাশিত</span></label></div>
             <div class="form-actions"><button id="portfolio-save">প্রজেক্ট সংরক্ষণ করুন</button><button type="button" id="portfolio-cancel" class="button secondary" hidden>সম্পাদনা বাতিল</button></div>
             <p id="portfolio-message" class="form-help" role="status" aria-live="polite"></p>
           </form>
@@ -66,6 +67,6 @@
       </section>
     </main>
   </div>
-      <div id="toast" role="status" aria-live="polite"></div><script type="module" src="admin.js?v=direct-image-input-v1"></script>
+      <div id="toast" role="status" aria-live="polite"></div><script type="module" src="admin.js?v=client-work-v1"></script>
 </body>
 </html>

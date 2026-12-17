@@ -2,7 +2,7 @@ import { firebaseConfig } from './firebase-config.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, addDoc, getDocs, getDoc, deleteDoc, doc, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-import { setupPortfolioAdmin } from './portfolio-admin.js?v=category-order-v1';
+import { setupPortfolioAdmin } from './portfolio-admin.js?v=client-work-v1';
 import { setupAdvancedSettings } from './advanced-settings.js?v=profile-settings-v4';
 import { setupServiceAdmin } from './service-admin.js?v=direct-image-input-v1';
 function startOceanScene(){
